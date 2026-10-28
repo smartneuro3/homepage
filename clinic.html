@@ -305,7 +305,7 @@ class Component extends DCLogic {
     const cp = clinicPhotos[key];
     const tmsText = { autonomic: '과민해진 뇌 회로를 조절해 자율신경의 긴장도를 낮추는 데 사용합니다 >', other: '오래된 이명에서 소리를 처리하는 뇌의 과민함을 가라앉히는 데 사용합니다 >', headache: '약으로 잘 조절되지 않는 만성 두통의 보조 치료로 사용합니다 >' }[key];
     const clinicFigures = {
-      autonomic: [{ src: 'info-autonomic-symptoms.jpg', caption: '자율신경장애에서 나타날 수 있는 다양한 증상 (삼성스마트신경과 제작)', href: './disease.html?d=dysautonomia' }],
+      autonomic: [{ src: 'info-autonomic-symptoms-v2.jpg', caption: '자율신경장애에서 나타날 수 있는 다양한 증상 (삼성스마트신경과 제작)', href: './disease.html?d=dysautonomia' }],
     };
     const figs = clinicFigures[key] || [];
     const clinic = { ...clinics[key], figures: figs, figCols: figs.length > 1 ? 'repeat(3, minmax(0, 1fr))' : '1fr', figGap: figs.length ? '40px' : '0', hasTms: !!tmsText, tmsText: tmsText || '', photo: cp ? cp[0] : '', photoPos: cp ? cp[1] : 'center', hasPhoto: !!cp, photoId: `clinic-photo-${key}`, intro, hasIntro: !!intro, diseases, hasArticles: articles.length > 0 };
