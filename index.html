@@ -817,7 +817,7 @@ class Component extends DCLogic {
           title: '신경과 전문의',
           tag: '말초신경·\u200b치매·\u200b두통·\u200b어지러움·\u200b수면장애·\u200b자율신경장애',
           hasSchedule: true,
-          scheduleNote: '토요일 격주 진료 (해당 월 안내일 휴진)',
+          scheduleNote: '토요일은 2·4주에 진료합니다.',
           schedule: [
             { label: '오전', days: [ON, ON, ON, OFF, ON, HALF] },
             { label: '오후', days: [ON, OFF, ON, ON, ON, OFF] },
@@ -908,38 +908,38 @@ class Component extends DCLogic {
 <style>
   #sn-pops { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; flex-wrap:wrap; gap:14px; padding:16px; background:rgba(20,30,45,0.45); font-family:'Noto Sans KR', sans-serif; word-break:keep-all; overflow:auto; }
   #sn-pops.show { display:flex; }
-  .sn-pop { width:300px; height:min(720px, calc(100vh - 32px)); display:flex; flex-direction:column; background:#fff; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,0.25); overflow:hidden; }
+  .sn-pop { width:270px; height:min(630px, calc(100vh - 32px)); display:flex; flex-direction:column; background:#fff; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,0.25); overflow:hidden; }
   .sn-pop[hidden] { display:none; }
   .sn-pop .body { flex:1; overflow:auto; display:flex; flex-direction:column; }
-  .sn-pop .hero { height:96px; flex-shrink:0; box-sizing:border-box; padding:20px 22px 0; color:#fff; }
+  .sn-pop .hero { height:82px; flex-shrink:0; box-sizing:border-box; padding:16px 18px 0; color:#fff; }
   .sn-pop .hero small { display:block; font-size:12px; font-weight:800; letter-spacing:1px; opacity:0.85; }
-  .sn-pop .hero b { display:block; font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:23px; font-weight:900; line-height:1.3; margin-top:6px; }
-  .sn-pop .visual { height:200px; flex-shrink:0; display:block; width:100%; object-fit:cover; }
+  .sn-pop .hero b { display:block; font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:20px; font-weight:900; line-height:1.3; margin-top:5px; }
+  .sn-pop .visual { height:165px; flex-shrink:0; display:block; width:100%; object-fit:cover; }
   .sn-pop .big { font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:46px; font-weight:900; line-height:1; margin:14px 0 2px; }
-  .sn-pop .txt { padding:18px 22px 6px; font-size:14px; line-height:1.7; color:oklch(35% 0.02 250); }
-  .sn-pop .more { display:block; margin:auto 22px 18px; padding:11px 0; text-align:center; border-radius:8px; font-size:14px; font-weight:800; text-decoration:none; }
+  .sn-pop .txt { padding:14px 18px 4px; font-size:13px; line-height:1.65; color:oklch(35% 0.02 250); }
+  .sn-pop .more { display:block; margin:auto 18px 14px; padding:10px 0; text-align:center; border-radius:8px; font-size:13px; font-weight:800; text-decoration:none; }
   .sn-pop .foot { display:flex; border-top:1px solid #eef0f3; flex-shrink:0; }
-  .sn-pop .foot button { flex:1; padding:13px 0; border:none; background:#f6f7f9; font-family:inherit; font-size:13px; font-weight:700; color:oklch(40% 0.02 250); cursor:pointer; }
+  .sn-pop .foot button { flex:1; padding:12px 0; border:none; background:#f6f7f9; font-family:inherit; font-size:13px; font-weight:700; color:oklch(40% 0.02 250); cursor:pointer; }
   .sn-pop .foot button + button { background:oklch(30% 0.03 250); color:#fff; }
   /* 진료 일정 (원장별 시간표) */
-  .sn-sch { padding:12px 14px 10px; }
-  .sn-sch .notice { font-size:14px; font-weight:800; color:#c73b3b; text-align:center; margin-bottom:8px; }
-  .sn-sch .doc { display:flex; gap:10px; align-items:center; padding:11px 0; border-top:1px solid #eef0f3; }
+  .sn-sch { padding:9px 12px 8px; }
+  .sn-sch .notice { font-size:13px; font-weight:800; color:#c73b3b; text-align:center; margin-bottom:8px; }
+  .sn-sch .doc { display:flex; gap:9px; align-items:center; padding:7px 0; border-top:1px solid #eef0f3; }
   .sn-sch .doc:first-of-type { border-top:none; }
-  .sn-sch .doc .ph { width:74px; height:104px; border-radius:8px; overflow:hidden; flex-shrink:0; background:#eef1f5; }
-  .sn-sch .doc .ph img { width:100%; height:100%; object-fit:cover; object-position:center 0; transform:scale(1.75); transform-origin:50% 12%; display:block; }
+  .sn-sch .doc .ph { width:60px; height:80px; border-radius:8px; overflow:hidden; flex-shrink:0; background:#eef1f5; }
+  .sn-sch .doc .ph img { width:100%; height:100%; object-fit:cover; display:block; }
   .sn-sch .info { flex:1; min-width:0; }
-  .sn-sch .name { font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:18px; font-weight:900; color:oklch(24% 0.02 250); }
+  .sn-sch .name { font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:16px; font-weight:900; color:oklch(24% 0.02 250); }
   .sn-sch .name small { font-size:11.5px; font-weight:700; color:oklch(50% 0.02 250); margin-left:2px; }
-  .sn-sch .off { display:block; font-size:12px; font-weight:800; color:#c73b3b; margin:1px 0 0; }
+  .sn-sch .off { display:block; font-size:11px; font-weight:800; color:#c73b3b; margin:1px 0 0; }
   .sn-sch table { width:100%; border-collapse:collapse; margin-top:4px; table-layout:fixed; }
-  .sn-sch th, .sn-sch td { border:1px solid #e6e9ee; text-align:center; font-size:12.5px; padding:5px 0; line-height:1.25; }
+  .sn-sch th, .sn-sch td { border:1px solid #e6e9ee; text-align:center; font-size:11.5px; padding:3px 0; line-height:1.25; }
   .sn-sch th { background:#f6f7f9; font-weight:800; color:oklch(38% 0.02 250); }
   .sn-sch td.o { color:oklch(50% 0.13 248); font-weight:900; }
   .sn-sch td.x { color:#d64545; font-weight:900; }
   .sn-sch td.lb { font-weight:800; color:oklch(35% 0.02 250); background:#fafbfc; }
-  .sn-sch td.sat { font-size:11px; font-weight:800; color:oklch(40% 0.02 250); }
-  .sn-sch .hours { font-size:12px; color:oklch(40% 0.02 250); background:#f6f7f9; border-radius:8px; padding:7px 10px; margin-top:8px; line-height:1.55; }
+  .sn-sch td.sat { font-size:10px; font-weight:800; color:oklch(40% 0.02 250); }
+  .sn-sch .hours { font-size:11px; color:oklch(40% 0.02 250); background:#f6f7f9; border-radius:8px; padding:7px 10px; margin-top:8px; line-height:1.55; }
   /* 좁은 화면: 한 번에 하나씩 */
   @media (max-width: 1260px) { #sn-pops.one .sn-pop:not(.current) { display:none; } }
   @media (max-width: 420px) { .sn-pop { width:100%; } }
@@ -1033,9 +1033,9 @@ class Component extends DCLogic {
   /* ===== 원장별 진료 시간표 =====
      O 진료 / X 휴진 / - 진료 없음(칸 비움). 토요일 칸에 글자를 넣으려면 sat 에 적습니다. */
   var DOCTORS = [
-    { name: '황재춘', photo: 'doctor-photo-hwang-v2.webp', rows: [['오전', 'OOOOOO'], ['오후', 'OOXOO-'], ['야간', '-O-O--']] },
-    { name: '여승현', photo: 'doctor-photo-yeo-v2.webp', rows: [['오전', 'OOOXO'], ['오후', 'OXOOO']], sat: '2·4주<br>진료' },
-    { name: '은정익', photo: 'doctor-photo-eun.webp', rows: [['오전', 'OXOOOO'], ['오후', 'OOOXO-']] }
+    { name: '황재춘', photo: 'doctor-face-hwang.jpg', rows: [['오전', 'OOOOOO'], ['오후', 'OOXOO-'], ['야간', '-O-O--']] },
+    { name: '여승현', photo: 'doctor-face-yeo.jpg', rows: [['오전', 'OOOXO'], ['오후', 'OXOOO']], sat: '2·4주<br>진료' },
+    { name: '은정익', photo: 'doctor-face-eun.jpg', rows: [['오전', 'OXOOOO'], ['오후', 'OOOXO-']] }
   ];
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
   var sch = wrap.querySelector('.sn-sch'), today = new Date(), Y = today.getFullYear(), M = today.getMonth();
