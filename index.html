@@ -52,6 +52,7 @@
     .site-header .brand-logo { height:38px !important; }
     .clinics-grid { grid-template-columns:repeat(2, 1fr) !important; }
   }
+  @media (min-width: 861px) and (max-width: 1100px) { .eq-grid { grid-template-columns:repeat(3, minmax(0, 1fr)) !important; } }
   @media (max-width: 860px) {
     .site-header { padding:14px 20px !important; }
     .desktop-nav { display:none !important; }
@@ -170,7 +171,7 @@
       <div style="font-size:13px; color:oklch(48% 0.015 250); margin-top:2px;">교수 출신 전문의 포함</div>
     </div>
     <div class="stat" style="text-align:center; padding:24px 12px; border-right:1px solid oklch(91% 0.008 250);">
-      <div style="line-height:1;"><span class="serif-head" style="font-size:44px; font-weight:900; color:oklch(52% 0.09 195);">9</span><span style="font-size:18px; font-weight:800; color:oklch(52% 0.09 195); margin-left:2px;">종</span></div>
+      <div style="line-height:1;"><span class="serif-head" style="font-size:44px; font-weight:900; color:oklch(52% 0.09 195);">10</span><span style="font-size:18px; font-weight:800; color:oklch(52% 0.09 195); margin-left:2px;">종</span></div>
       <div style="font-size:16px; font-weight:800; margin-top:10px; color:oklch(24% 0.02 250);">정밀검사</div>
       <div style="font-size:13px; color:oklch(48% 0.015 250); margin-top:2px;">결과를 직접 보며 설명</div>
     </div>
@@ -197,7 +198,7 @@
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
         <div style="background:oklch(93% 0.03 195); color:oklch(30% 0.09 195); font-size:13px; font-weight:800; padding:8px 16px; border-radius:20px;">2019년 개원</div>
         <div style="background:oklch(93% 0.045 248); color:oklch(34% 0.13 248); font-size:13px; font-weight:800; padding:8px 16px; border-radius:20px;">신경과 전문의 3인</div>
-        <div style="background:oklch(93% 0.03 195); color:oklch(30% 0.09 195); font-size:13px; font-weight:800; padding:8px 16px; border-radius:20px;">정밀검사 9종</div>
+        <div style="background:oklch(93% 0.03 195); color:oklch(30% 0.09 195); font-size:13px; font-weight:800; padding:8px 16px; border-radius:20px;">정밀검사 10종</div>
       </div>
     </div>
     <div>
@@ -342,7 +343,7 @@
         <h2 style="font-size:36px; font-weight:900; margin:12px 0;">정밀검사</h2>
         <p style="font-size:16px; color:oklch(45% 0.02 250);"><strong style="background:linear-gradient(transparent 58%, oklch(91% 0.08 95) 58%); font-weight:800; color:oklch(28% 0.11 248);">대학병원 수준의 정밀 장비</strong>로 신경계 질환의 원인을 정확하게 확인합니다</p>
       </div>
-      <div class="cards-grid-3" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;">
+      <div class="cards-grid-3 eq-grid" style="display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:16px;">
         <sc-for list="{{ equipmentItems }}" as="item" hint-placeholder-count="9">
           <a href="{{ item.href }}" style="display:block; position:relative; background:oklch(99% 0.005 90); border:1px solid oklch(89% 0.008 250); border-top:3px solid oklch(58% 0.09 195); border-radius:6px; padding:32px; color:oklch(24% 0.02 250); box-shadow:0 1px 3px oklch(0% 0 0 / 0.04); transition:box-shadow .2s, transform .2s;" style-hover="border-color:oklch(50% 0.13 248); box-shadow:0 10px 24px oklch(0% 0 0 / 0.08); transform:translateY(-2px);">
             <div style="position:absolute; top:12px; right:12px; z-index:2; font-size:12px; font-weight:900; color:oklch(30% 0.1 248); background:oklch(99% 0.005 90 / 0.92); padding:3px 9px; border-radius:10px;">{{ item.num }}</div>
@@ -680,6 +681,7 @@ class Component extends DCLogic {
       'c-sleep': ['clinic-sleep-pap.jpg', 'center 30%'], 'c-autonomic': ['exam-photo-ans-0.webp', 'center'],
       'c-dementia': ['facility-consult-room.jpg', 'center 60%'], 'c-stroke': ['exam-carotid-scene.jpg', 'center 30%'],
       'c-peripheral': ['exam-ncs-closeup.jpg', 'center'], 'c-other': ['facility-consult-room.jpg', 'center 60%'],
+      'e-mri': ['facility-mri-room.jpg', 'center 45%'],
       'e-tcd': ['exam-tcd-scene.jpg', 'center 35%'], 'e-carotid': ['exam-carotid-scene.jpg', 'center 30%'],
       'e-ans': ['exam-photo-ans-0.webp', 'center'], 'e-eeg': ['exam-photo-eeg-0.webp', 'center'],
       'e-vng': ['exam-vng-scene.jpg', 'center 45%'], 'e-psg': ['exam-photo-psg-0.webp', 'center'],
@@ -862,6 +864,7 @@ class Component extends DCLogic {
         { file: 'facility-xray-room.jpg', label: 'X-ray실', col: 'span 1', row: 'span 1' },
       ],
       equipmentItems: [
+        { slug: 'mri', name: '뇌 MRI·MRA', desc: '자기장을 이용해 뇌 구조와 뇌혈관을 자세히 촬영합니다. 방사선 노출 없이 뇌졸중·뇌종양·뇌혈관 이상 등을 확인합니다.' },
         { slug: 'tcd', name: '뇌혈류초음파', desc: '두개골을 열지 않고도 뇌혈관의 혈류 속도와 저항을 측정해 두통·어지럼증·뇌졸중 위험의 원인을 확인하는 비침습적 검사입니다.' },
         { slug: 'carotid', name: '경동맥초음파', desc: '목 동맥의 혈관벽 상태와 협착 여부를 확인해 뇌혈관질환 위험을 평가합니다.' },
         { slug: 'ans', name: '자율신경검사', desc: '기립성혈압검사·발살바법 등으로 교감·부교감신경의 균형을 평가해 어지럼증·두근거림 등의 원인을 찾습니다.' },
@@ -877,8 +880,8 @@ class Component extends DCLogic {
       }),
 
       notices: [
+        { tag: '공지', title: 'MRI 검사 시작 안내', date: '2026.12.01' },
         { tag: '공지', title: '홈페이지 리뉴얼 안내', date: '2026.10.24' },
-        { tag: '공지', title: '11월 말 MRI 설치 예정 안내', date: '2026.10.24' },
         { tag: '공지', title: '은정익 원장 진료 시작 안내', date: '2026.09.01' },
         { tag: '공지', title: '황재춘 원장 수요일 오후 휴진 안내', date: '2026.06.01' },
       ],

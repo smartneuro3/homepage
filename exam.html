@@ -184,6 +184,10 @@ class Component extends DCLogic {
     const mkClinics = (slugs) => slugs.map(s => ({ slug: s, name: clinicMeta[s], href: `./clinic.html?slug=${s}` }));
 
     const exams = {
+      mri: { name: '뇌 MRI·MRA', desc: '강한 자기장을 이용해 뇌 구조(MRI)와 뇌혈관(MRA)을 자세히 촬영하는 검사입니다. 방사선 노출 없이 뇌졸중·뇌종양·뇌혈관 이상 등을 확인합니다.',
+        indications: ['갑자기 시작됐거나 양상이 달라진 두통', '한쪽 팔다리 힘 빠짐·저림, 어눌한 말투', '반복되거나 원인을 찾기 어려운 어지럼증', '기억력 저하 등 인지기능 변화의 원인 확인'],
+        process: '검사대에 누워 원통 모양의 장비 안으로 들어가 촬영합니다. 촬영 중 큰 소리가 나서 귀마개를 드리며, 검사 범위에 따라 20~40분 정도 걸립니다.',
+        clinics: mkClinics(['headache', 'dizziness', 'dementia', 'stroke']) },
       tcd: { name: '뇌혈류초음파', desc: '두개골을 열지 않고도 뇌혈관의 혈류 속도와 저항을 측정해 두통·어지럼증·뇌졸중 위험의 원인을 확인하는 비침습적 검사입니다.',
         indications: ['반복되는 두통·어지럼증', '뇌졸중 가족력 또는 위험인자 보유', '팔다리 저림·힘 빠짐', '건강검진 상 뇌혈관 정밀검사 권고'],
         process: '초음파 탐촉자를 두개골 얇은 부위(측두골 등)에 대고 뇌 주요 혈관의 혈류 속도를 측정합니다. 통증 없이 15~20분 내외로 진행됩니다.',
@@ -229,6 +233,7 @@ class Component extends DCLogic {
     const sk = exams[slug] ? slug : 'tcd';
     const old = (n) => [`exam-photo-${sk}-0.webp`, `exam-photo-${sk}-1.webp`].slice(0, n);
     const photoSets = {
+      mri: [['facility-mri-room.jpg', 'center 45%'], ['facility-mri-entrance.jpg', 'center']],
       carotid: [['exam-carotid-scene.jpg', 'center 30%'], ...old(2).map(f => [f, 'center'])],
       tcd: [['exam-tcd-scene.jpg', 'center 40%'], ...old(2).map(f => [f, 'center'])],
       vng: [['exam-vng-scene.jpg', 'center 45%'], ['exam-vng-scene2.jpg', 'center 40%'], ...old(2).map(f => [f, 'center'])],
