@@ -908,7 +908,7 @@ class Component extends DCLogic {
 <style>
   #sn-pops { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; flex-wrap:wrap; gap:14px; padding:16px; background:rgba(20,30,45,0.45); font-family:'Noto Sans KR', sans-serif; word-break:keep-all; overflow:auto; }
   #sn-pops.show { display:flex; }
-  .sn-pop { width:300px; height:min(640px, calc(100vh - 32px)); display:flex; flex-direction:column; background:#fff; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,0.25); overflow:hidden; }
+  .sn-pop { width:300px; height:min(720px, calc(100vh - 32px)); display:flex; flex-direction:column; background:#fff; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,0.25); overflow:hidden; }
   .sn-pop[hidden] { display:none; }
   .sn-pop .body { flex:1; overflow:auto; display:flex; flex-direction:column; }
   .sn-pop .hero { height:96px; flex-shrink:0; box-sizing:border-box; padding:20px 22px 0; color:#fff; }
@@ -930,7 +930,7 @@ class Component extends DCLogic {
   .sn-cal .grid { display:grid; grid-template-columns:repeat(7, 1fr); gap:3px; }
   .sn-cal .wd { text-align:center; font-size:12px; font-weight:800; color:oklch(45% 0.02 250); padding:4px 0; }
   .sn-cal .wd.sun { color:#d64545; } .sn-cal .wd.sat { color:#3a6fc4; }
-  .sn-cal .d { min-height:40px; border-radius:6px; padding:3px 2px; text-align:center; background:#f7f9fb; font-size:13px; font-weight:700; color:oklch(28% 0.02 250); line-height:1.15; }
+  .sn-cal .d { min-height:35px; border-radius:6px; padding:3px 2px; text-align:center; background:#f7f9fb; font-size:13px; font-weight:700; color:oklch(28% 0.02 250); line-height:1.15; }
   .sn-cal .d.empty { background:transparent; }
   .sn-cal .d.sat { color:#3a6fc4; }
   .sn-cal .d.off { background:#fde8e8; color:#c73b3b; }
@@ -938,13 +938,17 @@ class Component extends DCLogic {
   .sn-cal .d.doc { background:#e6f0fb; }
   .sn-cal .d.today { outline:2px solid oklch(50% 0.13 248); outline-offset:-2px; }
   .sn-cal .d i { display:block; font-style:normal; font-size:10px; font-weight:700; margin-top:2px; letter-spacing:-0.3px; }
-  .sn-cal .legend { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:11.5px; color:oklch(40% 0.02 250); margin:10px 2px 4px; }
+  .sn-cal .legend { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:11px; color:oklch(40% 0.02 250); margin:8px 2px 2px; }
   .sn-cal .legend span::before { content:''; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
   .sn-cal .legend .l-off::before { background:#fde8e8; border:1px solid #f0b3b3; }
   .sn-cal .legend .l-half::before { background:#fff1d6; border:1px solid #f0cf8f; }
   .sn-cal .legend .l-doc::before { background:#e6f0fb; border:1px solid #a9c6ec; }
-  .sn-cal .notes { font-size:12.5px; color:oklch(35% 0.02 250); margin:6px 2px 0; line-height:1.6; }
-  .sn-cal .hours { font-size:12.5px; color:oklch(40% 0.02 250); background:#f6f7f9; border-radius:8px; padding:9px 11px; margin:10px 0 12px; line-height:1.65; }
+  .sn-cal .notes { font-size:12px; color:oklch(35% 0.02 250); margin:4px 2px 0; line-height:1.5; }
+  .sn-cal table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  .sn-cal th, .sn-cal td { border:1px solid #e3e7ec; padding:3px 4px; text-align:center; }
+  .sn-cal th { background:#f6f7f9; font-weight:800; color:oklch(35% 0.02 250); }
+  .sn-cal td:first-child { font-weight:800; color:oklch(28% 0.02 250); }
+  .sn-cal .hours { font-size:12px; color:oklch(40% 0.02 250); background:#f6f7f9; border-radius:8px; padding:7px 10px; margin:8px 0 10px; line-height:1.55; }
   /* 좁은 화면: 한 번에 하나씩 */
   @media (max-width: 1260px) { #sn-pops.one .sn-pop:not(.current) { display:none; } }
   @media (max-width: 420px) { .sn-pop { width:100%; } }
@@ -985,7 +989,7 @@ class Component extends DCLogic {
         <div class="grid" data-grid></div>
         <div class="legend"><span class="l-off">휴진</span><span class="l-half">오전 진료</span><span class="l-doc">원장 휴진(다른 원장 진료)</span></div>
         <div class="notes" data-notes></div>
-        <div class="hours">평일 09:00–18:00 (화·목 19:00까지)<br>토요일 08:30–13:00 · 점심 12:30–14:00<br>일요일·법정공휴일 휴진 (대체공휴일은 진료)</div>
+        <table aria-label="원장별 정기 휴진"><tr><th>원장</th><th>오전 휴진</th><th>오후 휴진</th></tr><tr><td>황재춘</td><td>–</td><td>수</td></tr><tr><td>여승현</td><td>목 (토 격주)</td><td>화</td></tr><tr><td>은정익</td><td>화</td><td>목</td></tr></table>        <div class="hours">평일 09:00–18:00 (화·목 19:00까지)<br>토요일 08:30–13:00 · 점심 12:30–14:00<br>일요일·법정공휴일 휴진 (대체공휴일은 진료)</div>
       </div>
     </div>
     <div class="foot"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>
@@ -1008,7 +1012,7 @@ class Component extends DCLogic {
   var HALF_DAYS = { /* 'YYYY-MM-DD': '지방선거' */ };
   var DOCTOR_OFF = {
     '2026-12-21': ['여승현'],
-    '2026-12-27': ['황재춘']
+    '2026-12-26': ['황재춘']
   };
   var FIRST = [2026, 11], LAST = [2027, 11];   // 달력으로 넘겨 볼 수 있는 범위 (월은 0부터)
 
