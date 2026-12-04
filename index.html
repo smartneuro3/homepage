@@ -142,6 +142,7 @@
   <section class="hero-grid" style="display:grid; grid-template-columns:1fr 1fr; min-height:560px; background:oklch(97% 0.016 235);">
     <div class="hero-text" style="display:flex; flex-direction:column; justify-content:center; gap:24px; padding:64px 64px;">
       <div style="display:inline-block; background:oklch(93% 0.03 195); color:oklch(34% 0.09 195); font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:12px; font-weight:800; letter-spacing:1px; padding:6px 14px; border-radius:20px;">SAMSUNG SMART NEUROLOGY CLINIC · BUSAN</div>
+      <div style="display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:oklch(50% 0.13 248); color:#fff; font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:16px; font-weight:900; padding:9px 16px; border-radius:8px; box-shadow:0 4px 14px oklch(50% 0.13 248 / 0.25);"><span style="background:#fff; color:oklch(45% 0.13 248); font-size:12px; padding:2px 8px; border-radius:4px;">부산지역 신경과의원 유일</span>신경과 전문의 3인 진료</div>
       <h1 class="hero-title brand-font" style="font-size:52px; font-weight:900; line-height:1.28; margin:0; letter-spacing:-1.5px;">경청하는 진료,<br><span style="color:oklch(50% 0.13 248);">정확하게 진단</span>합니다</h1>
       <p style="font-size:18px; color:oklch(40% 0.02 250); max-width:460px; margin:0; line-height:1.7;">두통·어지럼증·수면장애·치매까지,<br><strong style="background:linear-gradient(transparent 58%, oklch(91% 0.08 95) 58%); font-weight:800; color:oklch(28% 0.11 248);">신경과 전문의 3인</strong>이 <b style="color:oklch(24% 0.02 250);">충분한 문진</b>과 <b style="color:oklch(24% 0.02 250);">정밀 검사</b>로 원인을 찾아드립니다.</p>
       <div style="display:flex; gap:12px; margin-top:8px;">
@@ -168,7 +169,7 @@
     <div class="stat" style="text-align:center; padding:24px 12px; border-right:1px solid oklch(91% 0.008 250);">
       <div style="line-height:1;"><span class="serif-head" style="font-size:44px; font-weight:900; color:oklch(50% 0.13 248);">3</span><span style="font-size:18px; font-weight:800; color:oklch(50% 0.13 248); margin-left:2px;">인</span></div>
       <div style="font-size:16px; font-weight:800; margin-top:10px; color:oklch(24% 0.02 250);">신경과 전문의 진료</div>
-      <div style="font-size:13px; color:oklch(48% 0.015 250); margin-top:2px;">교수 출신 전문의 포함</div>
+      <div style="font-size:13px; font-weight:700; color:oklch(45% 0.13 248); margin-top:2px;">부산지역 신경과의원 유일</div>
     </div>
     <div class="stat" style="text-align:center; padding:24px 12px; border-right:1px solid oklch(91% 0.008 250);">
       <div style="line-height:1;"><span class="serif-head" style="font-size:44px; font-weight:900; color:oklch(52% 0.09 195);">10</span><span style="font-size:18px; font-weight:800; color:oklch(52% 0.09 195); margin-left:2px;">종</span></div>
@@ -268,7 +269,7 @@
     <div style="text-align:center; margin-bottom:48px;">
       <div style="display:inline-block; background:oklch(93% 0.03 195); color:oklch(34% 0.09 195); font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:12px; font-weight:800; letter-spacing:1px; padding:6px 14px; border-radius:20px;">MEDICAL STAFF</div>
       <h2 style="font-size:36px; font-weight:900; margin:12px 0;">의료진 소개</h2>
-      <p style="font-size:16px; color:oklch(40% 0.02 250); margin:0;"><strong style="background:linear-gradient(transparent 58%, oklch(91% 0.08 95) 58%); font-weight:800; color:oklch(28% 0.11 248);">신경과 전문의 3인</strong>이 초진부터 경과 관찰까지 진료합니다.</p>
+      <p style="font-size:16px; color:oklch(40% 0.02 250); margin:0;"><strong style="background:linear-gradient(transparent 58%, oklch(91% 0.08 95) 58%); font-weight:800; color:oklch(28% 0.11 248);">신경과 전문의 3인</strong>이 초진부터 경과 관찰까지 진료합니다.<br><b style="color:oklch(45% 0.13 248);">부산지역 신경과의원 중 유일하게 신경과 전문의 3인이 진료합니다.</b></p>
     </div>
     <sc-for list="{{ doctors }}" as="doc" hint-placeholder-count="3">
       <div class="doctor-card" style="display:grid; grid-template-columns:320px 1fr; gap:48px; background:oklch(99.5% 0.003 90); border:1px solid oklch(90% 0.015 235); border-radius:8px; overflow:hidden; margin-bottom:24px;">
@@ -957,20 +958,22 @@ class Component extends DCLogic {
   <section class="sn-pop" data-id="psg">
     <div class="body">
       <div class="hero" style="background:linear-gradient(140deg, oklch(45% 0.12 290), oklch(36% 0.1 275));"><small>SLEEP CENTER · RENEWAL</small><b>수면다원검사</b></div>
-      <div class="visual" style="position:relative; overflow:hidden;">
-        <img src="./assets/photos/facility-psg-room.jpg" alt="새롭게 단장한 수면다원검사실" style="width:100%; height:100%; object-fit:cover; object-position:center 60%; display:block;">
-        <div style="position:absolute; left:14px; bottom:14px; background:rgba(255,255,255,0.94); border-radius:10px; padding:8px 14px; color:oklch(38% 0.12 290); box-shadow:0 4px 14px rgba(0,0,0,0.15);"><span style="font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:26px; font-weight:900;">4,700</span><span style="font-size:15px; font-weight:900;">례 돌파</span></div>
+      <div class="visual" style="display:grid; grid-template-columns:1fr 1fr; gap:2px; background:#fff;">
+        <div style="position:relative; overflow:hidden;"><img src="./assets/photos/facility-psg-room.jpg" alt="새롭게 단장한 수면다원검사실" style="width:100%; height:100%; object-fit:cover; object-position:center 60%; display:block;">
+          <div style="position:absolute; left:6px; right:6px; bottom:8px; background:rgba(255,255,255,0.94); border-radius:8px; padding:5px 4px; text-align:center; color:oklch(38% 0.12 290);"><div style="font-size:10px; font-weight:800;">수면다원검사</div><span style="font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:19px; font-weight:900;">4,700</span><span style="font-size:11px; font-weight:900;">례 돌파</span></div></div>
+        <div style="position:relative; overflow:hidden;"><img src="./assets/photos/clinic-sleep-pap.jpg" alt="양압기 처방 상담" style="width:100%; height:100%; object-fit:cover; object-position:30% 50%; display:block;">
+          <div style="position:absolute; left:6px; right:6px; bottom:8px; background:rgba(255,255,255,0.94); border-radius:8px; padding:5px 4px; text-align:center; color:oklch(40% 0.1 200);"><div style="font-size:10px; font-weight:800;">양압기 처방</div><span style="font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:19px; font-weight:900;">1,000</span><span style="font-size:11px; font-weight:900;">례 이상</span></div></div>
       </div>
-      <div class="txt"><b style="color:oklch(30% 0.02 250);">수면다원검사 4,700례 돌파 · 검사실 리뉴얼</b><br>새롭게 단장한 수면다원검사실에서 편안하게 검사받으실 수 있습니다. 코골이·수면무호흡·불면·기면증 등 수면질환을 정밀하게 검사합니다.</div>
+      <div class="txt"><b style="color:oklch(30% 0.02 250);">수면다원검사 4,700례 돌파 · 양압기 처방 1,000례 이상</b><br>새롭게 단장한 수면다원검사실에서 편안하게 검사받으실 수 있습니다. 수면무호흡은 검사 결과에 따라 양압기 치료까지 이어서 진료합니다.</div>
       <a class="more" href="./exam.html?slug=psg" style="background:oklch(94% 0.04 290); color:oklch(40% 0.12 290);">수면다원검사 안내 보기 &gt;</a>
     </div>
     <div class="foot"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>
   </section>
   <section class="sn-pop" data-id="doctors">
     <div class="body">
-      <div class="hero" style="background:linear-gradient(140deg, oklch(52% 0.09 190), oklch(44% 0.08 200));"><small>NEUROLOGY</small><b>신경과 전문의 3인 진료</b></div>
+      <div class="hero" style="background:linear-gradient(140deg, oklch(52% 0.09 190), oklch(44% 0.08 200));"><small>부산지역 신경과의원 유일</small><b>신경과 전문의 3인 진료</b></div>
       <img class="visual" src="./assets/photos/hero-photo-doctors.webp" alt="황재춘·여승현·은정익 원장" style="object-position:center 40%;">
-      <div class="txt">황재춘 · 여승현 · 은정익 원장이 두통·어지럼증·수면·치매·자율신경 질환을 진료합니다.</div>
+      <div class="txt"><b style="color:oklch(30% 0.02 250);">부산지역 신경과의원 중 유일</b>하게 신경과 전문의 3인이 진료합니다. 황재춘 · 여승현 · 은정익 원장이 두통·어지럼증·수면·치매·자율신경 질환을 봅니다.</div>
       <a class="more" href="#doctors" data-close style="background:oklch(94% 0.04 185); color:oklch(38% 0.09 185);">의료진 소개 보기 &gt;</a>
     </div>
     <div class="foot"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>
