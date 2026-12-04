@@ -903,5 +903,53 @@ class Component extends DCLogic {
   }
 }
 </script>
+
+<!-- 알림 팝업 (첫 화면) : '오늘 하루 보지 않기'는 이 브라우저에만 기억됩니다 -->
+<style>
+  #sn-popup { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(20,30,45,0.45); font-family:'Noto Sans KR', sans-serif; word-break:keep-all; }
+  #sn-popup.show { display:flex; }
+  #sn-popup .card { width:100%; max-width:420px; max-height:calc(100vh - 32px); overflow:auto; background:#fff; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,0.25); }
+  #sn-popup .head { background:oklch(50% 0.13 248); color:#fff; padding:22px 24px 18px; }
+  #sn-popup .head small { display:block; font-size:12px; font-weight:700; letter-spacing:1px; opacity:0.85; }
+  #sn-popup .head b { display:block; font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:22px; font-weight:900; margin-top:6px; }
+  #sn-popup ul { list-style:none; margin:0; padding:8px 16px 4px; }
+  #sn-popup li a { display:flex; gap:14px; align-items:center; padding:14px 8px; border-bottom:1px solid #eef0f3; color:oklch(24% 0.02 250); text-decoration:none; }
+  #sn-popup li:last-child a { border-bottom:none; }
+  #sn-popup .badge { flex-shrink:0; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-weight:900; font-size:14px; line-height:1.1; text-align:center; }
+  #sn-popup .t { font-size:16px; font-weight:800; }
+  #sn-popup .d { font-size:13px; color:oklch(45% 0.02 250); margin-top:3px; line-height:1.5; }
+  #sn-popup .foot { display:flex; border-top:1px solid #eef0f3; }
+  #sn-popup .foot button { flex:1; padding:15px 0; border:none; background:#f6f7f9; font-family:inherit; font-size:14px; font-weight:700; color:oklch(40% 0.02 250); cursor:pointer; }
+  #sn-popup .foot button + button { background:oklch(50% 0.13 248); color:#fff; }
+</style>
+<div id="sn-popup" role="dialog" aria-modal="true" aria-labelledby="sn-popup-title">
+  <div class="card">
+    <div class="head"><small>SAMSUNG SMART NEUROLOGY CLINIC · BUSAN</small><b id="sn-popup-title">삼성스마트신경과 부산점 소식</b></div>
+    <ul>
+      <li><a href="./exam.html?slug=mri"><span class="badge" style="background:oklch(93% 0.04 248); color:oklch(42% 0.13 248);">MRI</span><span><div class="t">MRI 도입</div><div class="d">2026년 12월부터 원내에서 뇌 MRI·뇌혈관 MRA·척추 MRI 검사를 시행합니다.</div></span></a></li>
+      <li><a href="./exam.html?slug=psg"><span class="badge" style="background:oklch(94% 0.04 290); color:oklch(42% 0.12 290); font-size:13px;">4,700<br>례</span><span><div class="t">수면다원검사 4,700례 돌파</div><div class="d">수면센터에서 코골이·수면무호흡·불면 등 수면질환을 정밀하게 검사합니다.</div></span></a></li>
+      <li><a href="#doctors" data-close><span class="badge" style="background:oklch(94% 0.04 185); color:oklch(40% 0.09 185);">3인</span><span><div class="t">신경과 전문의 3인 진료</div><div class="d">황재춘 · 여승현 · 은정익 원장이 진료합니다.</div></span></a></li>
+      <li><a href="#location" data-close><span class="badge" style="background:oklch(95% 0.05 85); color:oklch(45% 0.1 70);">진료<br>시간</span><span><div class="t">진료 일정 안내</div><div class="d">평일 09:00–18:00 (화·목 19:00까지)<br>토요일 08:30–13:00 · 점심 12:30–14:00<br>일요일·공휴일 휴진</div></span></a></li>
+    </ul>
+    <div class="foot"><button type="button" id="sn-popup-today">오늘 하루 보지 않기</button><button type="button" id="sn-popup-close">닫기</button></div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'sn_popup_hide_until';
+  var el = document.getElementById('sn-popup');
+  function close() { el.classList.remove('show'); }
+  try { if (Date.now() < Number(localStorage.getItem(KEY) || 0)) return; } catch (e) {}
+  setTimeout(function () { el.classList.add('show'); }, 600);
+  document.getElementById('sn-popup-close').onclick = close;
+  document.getElementById('sn-popup-today').onclick = function () {
+    var t = new Date(); t.setHours(24, 0, 0, 0);   // 오늘 자정까지
+    try { localStorage.setItem(KEY, String(t.getTime())); } catch (e) {}
+    close();
+  };
+  el.addEventListener('click', function (e) { if (e.target === el || e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
 </body>
 </html>
