@@ -908,21 +908,21 @@ class Component extends DCLogic {
 <style>
   #sn-pops { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; flex-wrap:wrap; gap:14px; padding:16px; background:rgba(20,30,45,0.45); font-family:'Noto Sans KR', sans-serif; word-break:keep-all; overflow:auto; }
   #sn-pops.show { display:flex; }
-  .sn-pop { width:272px; max-height:calc(100vh - 32px); display:flex; flex-direction:column; background:#fff; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,0.25); overflow:hidden; }
-  .sn-pop.cal { width:360px; }
+  .sn-pop { width:300px; height:min(640px, calc(100vh - 32px)); display:flex; flex-direction:column; background:#fff; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,0.25); overflow:hidden; }
   .sn-pop[hidden] { display:none; }
-  .sn-pop .body { flex:1; overflow:auto; }
-  .sn-pop .hero { padding:26px 22px 20px; color:#fff; }
+  .sn-pop .body { flex:1; overflow:auto; display:flex; flex-direction:column; }
+  .sn-pop .hero { height:96px; flex-shrink:0; box-sizing:border-box; padding:20px 22px 0; color:#fff; }
   .sn-pop .hero small { display:block; font-size:12px; font-weight:800; letter-spacing:1px; opacity:0.85; }
-  .sn-pop .hero b { display:block; font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:25px; font-weight:900; line-height:1.3; margin-top:8px; }
+  .sn-pop .hero b { display:block; font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:23px; font-weight:900; line-height:1.3; margin-top:6px; }
+  .sn-pop .visual { height:200px; flex-shrink:0; display:block; width:100%; object-fit:cover; }
   .sn-pop .big { font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:46px; font-weight:900; line-height:1; margin:14px 0 2px; }
   .sn-pop .txt { padding:18px 22px 6px; font-size:14px; line-height:1.7; color:oklch(35% 0.02 250); }
-  .sn-pop .more { display:block; margin:10px 22px 18px; padding:11px 0; text-align:center; border-radius:8px; font-size:14px; font-weight:800; text-decoration:none; }
+  .sn-pop .more { display:block; margin:auto 22px 18px; padding:11px 0; text-align:center; border-radius:8px; font-size:14px; font-weight:800; text-decoration:none; }
   .sn-pop .foot { display:flex; border-top:1px solid #eef0f3; flex-shrink:0; }
   .sn-pop .foot button { flex:1; padding:13px 0; border:none; background:#f6f7f9; font-family:inherit; font-size:13px; font-weight:700; color:oklch(40% 0.02 250); cursor:pointer; }
   .sn-pop .foot button + button { background:oklch(30% 0.03 250); color:#fff; }
   /* 달력 */
-  .sn-cal { padding:14px 16px 4px; }
+  .sn-cal { padding:10px 14px 4px; }
   .sn-cal .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
   .sn-cal .nav b { font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:19px; font-weight:900; color:oklch(24% 0.02 250); }
   .sn-cal .nav button { width:32px; height:32px; border:1px solid #dde2e8; border-radius:8px; background:#fff; font-size:16px; cursor:pointer; color:oklch(35% 0.02 250); }
@@ -930,7 +930,7 @@ class Component extends DCLogic {
   .sn-cal .grid { display:grid; grid-template-columns:repeat(7, 1fr); gap:3px; }
   .sn-cal .wd { text-align:center; font-size:12px; font-weight:800; color:oklch(45% 0.02 250); padding:4px 0; }
   .sn-cal .wd.sun { color:#d64545; } .sn-cal .wd.sat { color:#3a6fc4; }
-  .sn-cal .d { min-height:46px; border-radius:6px; padding:3px 2px; text-align:center; background:#f7f9fb; font-size:13px; font-weight:700; color:oklch(28% 0.02 250); line-height:1.15; }
+  .sn-cal .d { min-height:40px; border-radius:6px; padding:3px 2px; text-align:center; background:#f7f9fb; font-size:13px; font-weight:700; color:oklch(28% 0.02 250); line-height:1.15; }
   .sn-cal .d.empty { background:transparent; }
   .sn-cal .d.sat { color:#3a6fc4; }
   .sn-cal .d.off { background:#fde8e8; color:#c73b3b; }
@@ -947,21 +947,22 @@ class Component extends DCLogic {
   .sn-cal .hours { font-size:12.5px; color:oklch(40% 0.02 250); background:#f6f7f9; border-radius:8px; padding:9px 11px; margin:10px 0 12px; line-height:1.65; }
   /* 좁은 화면: 한 번에 하나씩 */
   @media (max-width: 1260px) { #sn-pops.one .sn-pop:not(.current) { display:none; } }
-  @media (max-width: 420px) { .sn-pop, .sn-pop.cal { width:100%; } }
+  @media (max-width: 420px) { .sn-pop { width:100%; } }
 </style>
 <div id="sn-pops" role="dialog" aria-modal="true" aria-label="삼성스마트신경과 부산점 알림">
   <section class="sn-pop" data-id="mri">
     <div class="body">
-      <div class="hero" style="background:linear-gradient(140deg, oklch(50% 0.13 248), oklch(42% 0.12 255));"><small>NEW · 2026.12</small><b>MRI 도입</b><div style="font-size:14px; margin-top:8px; opacity:0.95;">뇌 MRI · 뇌혈관 MRA · 척추 MRI</div></div>
-      <img src="./assets/photos/facility-mri-room.jpg" alt="MRI실" style="display:block; width:100%; height:150px; object-fit:cover;">
-      <div class="txt">2026년 12월부터 원내에서 MRI 검사를 시행합니다. 진료와 검사를 한곳에서 받으실 수 있습니다.</div>
+      <div class="hero" style="background:linear-gradient(140deg, oklch(50% 0.13 248), oklch(42% 0.12 255));"><small>NEW · 2026.12</small><b>MRI 도입</b></div>
+      <img class="visual" src="./assets/photos/facility-mri-room.jpg" alt="MRI실">
+      <div class="txt"><b style="color:oklch(30% 0.02 250);">뇌 MRI · 뇌혈관 MRA · 척추 MRI</b><br>2026년 12월부터 원내에서 MRI 검사를 시행합니다. 진료와 검사를 한곳에서 받으실 수 있습니다.</div>
       <a class="more" href="./exam.html?slug=mri" style="background:oklch(93% 0.04 248); color:oklch(40% 0.13 248);">MRI 검사 안내 보기 &gt;</a>
     </div>
     <div class="foot"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>
   </section>
   <section class="sn-pop" data-id="psg">
     <div class="body">
-      <div class="hero" style="background:linear-gradient(140deg, oklch(45% 0.12 290), oklch(36% 0.1 275));"><small>SLEEP CENTER</small><b>수면다원검사</b><div class="big">4,700<span style="font-size:22px;">례</span></div><div style="font-size:16px; font-weight:800;">돌파</div></div>
+      <div class="hero" style="background:linear-gradient(140deg, oklch(45% 0.12 290), oklch(36% 0.1 275));"><small>SLEEP CENTER</small><b>수면다원검사</b></div>
+      <div class="visual" style="background:oklch(95% 0.03 290); color:oklch(38% 0.12 290); display:flex; flex-direction:column; align-items:center; justify-content:center;"><div class="big" style="margin:0;">4,700<span style="font-size:24px;">례</span></div><div style="font-size:20px; font-weight:900; margin-top:8px;">돌파</div></div>
       <div class="txt">수면센터에서 코골이·수면무호흡·불면·기면증 등 수면질환을 정밀하게 검사합니다.</div>
       <a class="more" href="./exam.html?slug=psg" style="background:oklch(94% 0.04 290); color:oklch(40% 0.12 290);">수면다원검사 안내 보기 &gt;</a>
     </div>
@@ -969,16 +970,16 @@ class Component extends DCLogic {
   </section>
   <section class="sn-pop" data-id="doctors">
     <div class="body">
-      <div class="hero" style="background:linear-gradient(140deg, oklch(52% 0.09 190), oklch(44% 0.08 200));"><small>NEUROLOGY</small><b>신경과 전문의<br>3인 진료</b></div>
-      <img src="./assets/photos/hero-photo-doctors.webp" alt="황재춘·여승현·은정익 원장" style="display:block; width:100%; height:150px; object-fit:cover; object-position:center 35%;">
+      <div class="hero" style="background:linear-gradient(140deg, oklch(52% 0.09 190), oklch(44% 0.08 200));"><small>NEUROLOGY</small><b>신경과 전문의 3인 진료</b></div>
+      <img class="visual" src="./assets/photos/hero-photo-doctors.webp" alt="황재춘·여승현·은정익 원장" style="object-position:center 40%;">
       <div class="txt">황재춘 · 여승현 · 은정익 원장이 두통·어지럼증·수면·치매·자율신경 질환을 진료합니다.</div>
       <a class="more" href="#doctors" data-close style="background:oklch(94% 0.04 185); color:oklch(38% 0.09 185);">의료진 소개 보기 &gt;</a>
     </div>
     <div class="foot"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>
   </section>
-  <section class="sn-pop cal" data-id="schedule">
+  <section class="sn-pop" data-id="schedule">
     <div class="body">
-      <div class="hero" style="background:linear-gradient(140deg, oklch(55% 0.11 60), oklch(48% 0.12 45)); padding:18px 20px 14px;"><small>SCHEDULE</small><b style="font-size:21px;">진료 일정 안내</b></div>
+      <div class="hero" style="background:linear-gradient(140deg, oklch(55% 0.11 60), oklch(48% 0.12 45));"><small>SCHEDULE</small><b>진료 일정 안내</b></div>
       <div class="sn-cal">
         <div class="nav"><button type="button" data-prev aria-label="이전 달">‹</button><b data-title></b><button type="button" data-next aria-label="다음 달">›</button></div>
         <div class="grid" data-grid></div>
