@@ -921,34 +921,25 @@ class Component extends DCLogic {
   .sn-pop .foot { display:flex; border-top:1px solid #eef0f3; flex-shrink:0; }
   .sn-pop .foot button { flex:1; padding:13px 0; border:none; background:#f6f7f9; font-family:inherit; font-size:13px; font-weight:700; color:oklch(40% 0.02 250); cursor:pointer; }
   .sn-pop .foot button + button { background:oklch(30% 0.03 250); color:#fff; }
-  /* 달력 */
-  .sn-cal { padding:10px 14px 4px; }
-  .sn-cal .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
-  .sn-cal .nav b { font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:19px; font-weight:900; color:oklch(24% 0.02 250); }
-  .sn-cal .nav button { width:32px; height:32px; border:1px solid #dde2e8; border-radius:8px; background:#fff; font-size:16px; cursor:pointer; color:oklch(35% 0.02 250); }
-  .sn-cal .nav button:disabled { opacity:0.3; cursor:default; }
-  .sn-cal .grid { display:grid; grid-template-columns:repeat(7, 1fr); gap:3px; }
-  .sn-cal .wd { text-align:center; font-size:12px; font-weight:800; color:oklch(45% 0.02 250); padding:4px 0; }
-  .sn-cal .wd.sun { color:#d64545; } .sn-cal .wd.sat { color:#3a6fc4; }
-  .sn-cal .d { min-height:35px; border-radius:6px; padding:3px 2px; text-align:center; background:#f7f9fb; font-size:13px; font-weight:700; color:oklch(28% 0.02 250); line-height:1.15; }
-  .sn-cal .d.empty { background:transparent; }
-  .sn-cal .d.sat { color:#3a6fc4; }
-  .sn-cal .d.off { background:#fde8e8; color:#c73b3b; }
-  .sn-cal .d.half { background:#fff1d6; color:#a8640a; }
-  .sn-cal .d.doc { background:#e6f0fb; }
-  .sn-cal .d.today { outline:2px solid oklch(50% 0.13 248); outline-offset:-2px; }
-  .sn-cal .d i { display:block; font-style:normal; font-size:10px; font-weight:700; margin-top:2px; letter-spacing:-0.3px; }
-  .sn-cal .legend { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:11px; color:oklch(40% 0.02 250); margin:8px 2px 2px; }
-  .sn-cal .legend span::before { content:''; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
-  .sn-cal .legend .l-off::before { background:#fde8e8; border:1px solid #f0b3b3; }
-  .sn-cal .legend .l-half::before { background:#fff1d6; border:1px solid #f0cf8f; }
-  .sn-cal .legend .l-doc::before { background:#e6f0fb; border:1px solid #a9c6ec; }
-  .sn-cal .notes { font-size:12px; color:oklch(35% 0.02 250); margin:4px 2px 0; line-height:1.5; }
-  .sn-cal table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
-  .sn-cal th, .sn-cal td { border:1px solid #e3e7ec; padding:3px 4px; text-align:center; }
-  .sn-cal th { background:#f6f7f9; font-weight:800; color:oklch(35% 0.02 250); }
-  .sn-cal td:first-child { font-weight:800; color:oklch(28% 0.02 250); }
-  .sn-cal .hours { font-size:12px; color:oklch(40% 0.02 250); background:#f6f7f9; border-radius:8px; padding:7px 10px; margin:8px 0 10px; line-height:1.55; }
+  /* 진료 일정 (원장별 시간표) */
+  .sn-sch { padding:12px 14px 10px; }
+  .sn-sch .notice { font-size:14px; font-weight:800; color:#c73b3b; text-align:center; margin-bottom:8px; }
+  .sn-sch .doc { display:flex; gap:10px; align-items:center; padding:11px 0; border-top:1px solid #eef0f3; }
+  .sn-sch .doc:first-of-type { border-top:none; }
+  .sn-sch .doc .ph { width:74px; height:104px; border-radius:8px; overflow:hidden; flex-shrink:0; background:#eef1f5; }
+  .sn-sch .doc .ph img { width:100%; height:100%; object-fit:cover; object-position:center 0; transform:scale(1.75); transform-origin:50% 12%; display:block; }
+  .sn-sch .info { flex:1; min-width:0; }
+  .sn-sch .name { font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:18px; font-weight:900; color:oklch(24% 0.02 250); }
+  .sn-sch .name small { font-size:11.5px; font-weight:700; color:oklch(50% 0.02 250); margin-left:2px; }
+  .sn-sch .off { display:block; font-size:12px; font-weight:800; color:#c73b3b; margin:1px 0 0; }
+  .sn-sch table { width:100%; border-collapse:collapse; margin-top:4px; table-layout:fixed; }
+  .sn-sch th, .sn-sch td { border:1px solid #e6e9ee; text-align:center; font-size:12.5px; padding:5px 0; line-height:1.25; }
+  .sn-sch th { background:#f6f7f9; font-weight:800; color:oklch(38% 0.02 250); }
+  .sn-sch td.o { color:oklch(50% 0.13 248); font-weight:900; }
+  .sn-sch td.x { color:#d64545; font-weight:900; }
+  .sn-sch td.lb { font-weight:800; color:oklch(35% 0.02 250); background:#fafbfc; }
+  .sn-sch td.sat { font-size:11px; font-weight:800; color:oklch(40% 0.02 250); }
+  .sn-sch .hours { font-size:12px; color:oklch(40% 0.02 250); background:#f6f7f9; border-radius:8px; padding:7px 10px; margin-top:8px; line-height:1.55; }
   /* 좁은 화면: 한 번에 하나씩 */
   @media (max-width: 1260px) { #sn-pops.one .sn-pop:not(.current) { display:none; } }
   @media (max-width: 420px) { .sn-pop { width:100%; } }
@@ -986,13 +977,11 @@ class Component extends DCLogic {
   </section>
   <section class="sn-pop" data-id="schedule">
     <div class="body">
-      <div class="hero" style="background:linear-gradient(140deg, oklch(55% 0.11 60), oklch(48% 0.12 45));"><small>SCHEDULE</small><b>진료 일정 안내</b></div>
-      <div class="sn-cal">
-        <div class="nav"><button type="button" data-prev aria-label="이전 달">‹</button><b data-title></b><button type="button" data-next aria-label="다음 달">›</button></div>
-        <div class="grid" data-grid></div>
-        <div class="legend"><span class="l-off">휴진</span><span class="l-half">오전 진료</span><span class="l-doc">원장 휴진(다른 원장 진료)</span></div>
-        <div class="notes" data-notes></div>
-        <table aria-label="원장별 정기 휴진"><tr><th>원장</th><th>오전 휴진</th><th>오후 휴진</th></tr><tr><td>황재춘</td><td>–</td><td>수</td></tr><tr><td>여승현</td><td>목 (토 격주)</td><td>화</td></tr><tr><td>은정익</td><td>화</td><td>목</td></tr></table>        <div class="hours">평일 09:00–18:00 (화·목 19:00까지)<br>토요일 08:30–13:00 · 점심 12:30–14:00<br>일요일·법정공휴일 휴진 (대체공휴일은 진료)</div>
+      <div class="hero" style="background:linear-gradient(140deg, oklch(55% 0.11 60), oklch(48% 0.12 45));"><small>SCHEDULE</small><b data-sch-title>진료일정</b></div>
+      <div class="sn-sch">
+        <div class="notice" data-sch-notice></div>
+        <div data-sch-docs></div>
+        <div class="hours">평일 09:00–18:00 (화·목 19:00까지) · 토 08:30–13:00<br>점심 12:30–14:00 · 일요일·법정공휴일 휴진</div>
       </div>
     </div>
     <div class="foot"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>
@@ -1017,7 +1006,6 @@ class Component extends DCLogic {
     '2026-12-21': ['여승현'],
     '2026-12-26': ['황재춘']
   };
-  var FIRST = [2026, 11], LAST = [2027, 11];   // 달력으로 넘겨 볼 수 있는 범위 (월은 0부터)
 
   var wrap = document.getElementById('sn-pops');
   var pops = [].slice.call(wrap.querySelectorAll('.sn-pop'));
@@ -1042,39 +1030,36 @@ class Component extends DCLogic {
   wrap.addEventListener('click', function (e) { if (e.target === wrap) { pops.forEach(function (p) { p.hidden = true; }); refresh(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { pops.forEach(function (p) { p.hidden = true; }); refresh(); } });
 
-  /* ===== 달력 ===== */
-  var cal = wrap.querySelector('.sn-cal');
-  var now = new Date();
-  var cur = [now.getFullYear(), now.getMonth()];
-  if (cur[0] * 12 + cur[1] < FIRST[0] * 12 + FIRST[1]) cur = FIRST.slice();
-  if (cur[0] * 12 + cur[1] > LAST[0] * 12 + LAST[1]) cur = LAST.slice();
+  /* ===== 원장별 진료 시간표 =====
+     O 진료 / X 휴진 / - 진료 없음(칸 비움). 토요일 칸에 글자를 넣으려면 sat 에 적습니다. */
+  var DOCTORS = [
+    { name: '황재춘', photo: 'doctor-photo-hwang-v2.webp', rows: [['오전', 'OOOOOO'], ['오후', 'OOXOO-'], ['야간', '-O-O--']] },
+    { name: '여승현', photo: 'doctor-photo-yeo-v2.webp', rows: [['오전', 'OOOXO'], ['오후', 'OXOOO']], sat: '2·4주<br>진료' },
+    { name: '은정익', photo: 'doctor-photo-eun.webp', rows: [['오전', 'OXOOOO'], ['오후', 'OOOXO-']] }
+  ];
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var sch = wrap.querySelector('.sn-sch'), today = new Date(), Y = today.getFullYear(), M = today.getMonth();
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function draw() {
-    var y = cur[0], m = cur[1];
-    cal.querySelector('[data-title]').textContent = y + '년 ' + (m + 1) + '월';
-    cal.querySelector('[data-prev]').disabled = (y * 12 + m) <= (FIRST[0] * 12 + FIRST[1]);
-    cal.querySelector('[data-next]').disabled = (y * 12 + m) >= (LAST[0] * 12 + LAST[1]);
-    var html = ['일','월','화','수','목','금','토'].map(function (w, i) { return '<div class="wd' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</div>'; }).join('');
-    var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
-    for (var i = 0; i < first; i++) html += '<div class="d empty"></div>';
-    var notes = [];
-    for (var d = 1; d <= days; d++) {
-      var key = y + '-' + pad(m + 1) + '-' + pad(d), dow = (first + d - 1) % 7, cls = 'd', label = '';
-      if (dow === 0) { cls += ' off'; label = '휴진'; }
-      else if (HOLIDAYS[key]) { cls += ' off'; label = HOLIDAYS[key]; notes.push((m + 1) + '/' + d + ' ' + HOLIDAYS[key] + ' 휴진'); }
-      else if (HALF_DAYS[key]) { cls += ' half'; label = '오전진료'; notes.push((m + 1) + '/' + d + ' ' + HALF_DAYS[key] + ' 오전 진료'); }
-      else if (DOCTOR_OFF[key]) { cls += ' doc'; label = DOCTOR_OFF[key].join('·') + ' 휴진'; }
-      if (DOCTOR_OFF[key]) notes.push((m + 1) + '/' + d + ' ' + DOCTOR_OFF[key].map(function (n) { return n + ' 원장'; }).join(', ') + ' 휴진');
-      if (dow === 6 && cls === 'd') cls += ' sat';
-      if (y === now.getFullYear() && m === now.getMonth() && d === now.getDate()) cls += ' today';
-      html += '<div class="' + cls + '">' + d + (label ? '<i>' + label + '</i>' : '') + '</div>';
-    }
-    cal.querySelector('[data-grid]').innerHTML = html;
-    cal.querySelector('[data-notes]').innerHTML = notes.length ? notes.map(function (n) { return '· ' + n; }).join('<br>') : '· 이달은 일요일 외 휴진일이 없습니다.';
-  }
-  cal.querySelector('[data-prev]').onclick = function () { cur = cur[1] === 0 ? [cur[0] - 1, 11] : [cur[0], cur[1] - 1]; draw(); };
-  cal.querySelector('[data-next]').onclick = function () { cur = cur[1] === 11 ? [cur[0] + 1, 0] : [cur[0], cur[1] + 1]; draw(); };
-  draw();
+  var prefix = Y + '-' + pad(M + 1) + '-';
+  function inMonth(obj) { return Object.keys(obj).filter(function (k) { return k.indexOf(prefix) === 0; }).sort(); }
+  function dayLabel(k) { var d = new Date(k + 'T00:00:00'); return d.getDate() + '일 ' + WD[d.getDay()] + '요일'; }
+  wrap.querySelector('[data-sch-title]').textContent = Y + '년 ' + (M + 1) + '월 진료일정';
+  var notes = inMonth(HOLIDAYS).map(function (k) { return HOLIDAYS[k] + '(' + Number(k.slice(8)) + '일) 휴진'; })
+    .concat(inMonth(HALF_DAYS).map(function (k) { return HALF_DAYS[k] + '(' + Number(k.slice(8)) + '일) 오전 진료'; }));
+  sch.querySelector('[data-sch-notice]').textContent = notes.length ? notes.join(' · ') + '입니다' : '';
+  sch.querySelector('[data-sch-notice]').style.display = notes.length ? '' : 'none';
+  sch.querySelector('[data-sch-docs]').innerHTML = DOCTORS.map(function (doc) {
+    var offs = inMonth(DOCTOR_OFF).filter(function (k) { return DOCTOR_OFF[k].indexOf(doc.name) >= 0; }).map(dayLabel);
+    var head = '<tr><th></th>' + ['월', '화', '수', '목', '금', '토'].map(function (w) { return '<th>' + w + '</th>'; }).join('') + '</tr>';
+    var body = doc.rows.map(function (r, ri) {
+      var cells = r[1].split('').map(function (c) { return c === 'O' ? '<td class="o">O</td>' : c === 'X' ? '<td class="x">X</td>' : '<td></td>'; }).join('');
+      if (doc.sat && ri === 0) cells += '<td class="sat" rowspan="' + doc.rows.length + '">' + doc.sat + '</td>';
+      return '<tr><td class="lb">' + r[0] + '</td>' + cells + '</tr>';
+    }).join('');
+    return '<div class="doc"><div class="ph"><img src="./assets/photos/' + doc.photo + '" alt="' + doc.name + ' 원장" loading="lazy"></div><div class="info">'
+      + '<div class="name">' + doc.name + '<small>원장</small>' + (offs.length ? '<span class="off">' + offs.join(', ') + ' 휴진</span>' : '') + '</div>'
+      + '<table>' + head + body + '</table></div></div>';
+  }).join('');
 
   /* 넓은 화면은 한꺼번에, 좁은 화면은 하나씩 */
   if (pops.some(function (p) { return !p.hidden; })) setTimeout(function () { wrap.classList.add('show'); refresh(); }, 600);
