@@ -5,7 +5,9 @@
 
 ## 무엇을 만드나
 
-1. `scripts/column-topics.md`에서 위에서부터 `[ ]`인 첫 주제를 고릅니다. 그 slug가 이미 `content.js`에 있으면 `[x]`로 바꾸고 다음 주제로 넘어갑니다.
+1. `scripts/column-topics.md`에서 위에서부터 `[ ]`인 첫 주제를 고릅니다. 다음 경우는 건너뜁니다.
+   - 그 slug가 이미 `content.js`에 있으면 → `[x]`로 바꾸고 다음 주제.
+   - 원장님이 아직 승인하지 않은 초안 브랜치가 있으면(`git ls-remote origin 'refs/heads/column/*'`에 `column/<slug>`가 보이면) → 이미 초안이 있으니 다음 주제. 승인 전에는 main의 목록에 `[x]`가 반영되지 않기 때문입니다.
 2. **홈페이지 글**: `content.js`의 `window.SN_ARTICLES`에 새 글 1편을 추가합니다.
 3. **sitemap.xml**: `https://www.smartneuro.co.kr/disease.html?d=<slug>` 한 줄을 다른 disease 줄들 끝에 추가(lastmod = 오늘).
 4. **주제 목록**: 고른 주제를 `[x]`로 바꿉니다.
