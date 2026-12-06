@@ -398,7 +398,13 @@
       <p style="font-size:16px; color:oklch(40% 0.02 250); margin:0 0 28px; max-width:760px;">목·어깨·허리 통증, 근육 긴장에서 오는 두통, 신경통처럼 <b style="color:oklch(24% 0.02 250);">몸의 통증이 함께 있는 신경과 질환</b>은 약물치료와 함께 물리치료를 병행하면 도움이 됩니다. 전문의가 진찰로 통증의 원인을 확인한 뒤, 상태에 맞는 치료를 골라 계획합니다.</p>
       <div class="physio-grid" style="display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:16px;">
         <sc-for list="{{ physioItems }}" as="item" hint-placeholder-count="5">
-          <div style="background:oklch(99% 0.005 90); border:1px solid oklch(89% 0.008 250); border-radius:8px; padding:24px 20px; display:flex; flex-direction:column;">
+          <div style="background:oklch(99% 0.005 90); border:1px solid oklch(89% 0.008 250); border-radius:8px; padding:24px 20px; display:flex; flex-direction:column; overflow:hidden;">
+            <sc-if value="{{ item.img }}" hint-placeholder-val="{{ true }}">
+              <div class="physio-photo" style="margin:-24px -20px 18px; aspect-ratio:4 / 3; background:oklch(94% 0.006 250);"><img src="./assets/photos/{{ item.img }}" alt="{{ item.name }} 장비" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;"></div>
+            </sc-if>
+            <sc-if value="{{ item.noImg }}" hint-placeholder-val="{{ false }}">
+              <div class="physio-photo" style="margin:-24px -20px 18px; aspect-ratio:4 / 3; background:oklch(95% 0.02 195); display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; color:oklch(40% 0.08 195);">{{ item.name }}</div>
+            </sc-if>
             <div style="font-size:18px; font-weight:800; color:oklch(28% 0.11 248); margin-bottom:10px;">{{ item.name }}</div>
             <div style="font-size:14px; line-height:1.65; color:oklch(40% 0.02 250); margin-bottom:14px; flex:1;">{{ item.desc }}</div>
             <div style="font-size:13px; line-height:1.6; color:oklch(34% 0.09 195); background:oklch(95% 0.02 195); border-radius:6px; padding:10px 12px;"><b>이럴 때</b> · {{ item.for }}</div>
@@ -907,11 +913,11 @@ class Component extends DCLogic {
       ],
 
       physioItems: [
-        { name: '도수치료', desc: '물리치료사가 손으로 굳은 근육과 근막, 관절을 풀어 주고 바른 자세와 움직임을 되찾도록 돕는 치료입니다.', for: '목·어깨 결림, 긴장형두통·경추성두통, 허리 통증, 거북목 자세' },
-        { name: '체외충격파', desc: '몸 밖에서 충격파를 아픈 부위에 전달해, 오래 굳은 힘줄과 근막 주변의 통증을 줄이고 회복을 돕는 치료입니다.', for: '어깨 힘줄 통증, 테니스·골프 엘보, 족저근막염, 만성 근막통' },
-        { name: '페인스크램블러', desc: '통증 부위 주변 피부에 전극을 붙여 \'통증이 아니다\'라는 신호를 보내, 뇌가 통증으로 받아들이는 신호를 바꿔 주는 비침습적 통증치료입니다. 주사나 약 없이 진행합니다.', for: '대상포진 후 신경통, 당뇨병성·항암치료 후 말초신경병증 등 약으로 잘 조절되지 않는 만성 신경통증' },
-        { name: '고주파치료 (윈백)', desc: '윈백(WINBACK) 장비로 고주파 에너지를 전달해 몸속 깊은 근육·힘줄·관절에서 스스로 열이 나게 하는 심부 온열 치료입니다. 혈액순환을 돕고 굳은 근육과 통증을 풀어 줍니다.', for: '근육 뭉침, 목·어깨·허리 만성 통증, 관절 주변 통증' },
-        { name: '레이저치료 (틸트)', desc: '틸트(TILT) 레이저로 빛 에너지를 통증 부위 깊숙이 전달해, 염증과 통증을 줄이고 조직 회복을 돕는 치료입니다. 바늘 없이 피부 위에서 진행합니다.', for: '관절·힘줄 통증, 신경통, 근육통' },
+        { name: '도수치료', noImg: true, desc: '물리치료사가 손으로 굳은 근육과 근막, 관절을 풀어 주고 바른 자세와 움직임을 되찾도록 돕는 치료입니다.', for: '목·어깨 결림, 긴장형두통·경추성두통, 허리 통증, 거북목 자세' },
+        { name: '체외충격파', img: 'physio-eswt.jpg', desc: '몸 밖에서 충격파를 아픈 부위에 전달해, 오래 굳은 힘줄과 근막 주변의 통증을 줄이고 회복을 돕는 치료입니다.', for: '어깨 힘줄 통증, 테니스·골프 엘보, 족저근막염, 만성 근막통' },
+        { name: '페인스크램블러', img: 'physio-painjammer.jpg', desc: '통증 부위 주변 피부에 전극을 붙여 \'통증이 아니다\'라는 신호를 보내, 뇌가 통증으로 받아들이는 신호를 바꿔 주는 비침습적 통증치료입니다. 주사나 약 없이 진행합니다.', for: '대상포진 후 신경통, 당뇨병성·항암치료 후 말초신경병증 등 약으로 잘 조절되지 않는 만성 신경통증' },
+        { name: '고주파치료 (윈백)', img: 'physio-winback.jpg', desc: '윈백(WINBACK) 장비로 고주파 에너지를 전달해 몸속 깊은 근육·힘줄·관절에서 스스로 열이 나게 하는 심부 온열 치료입니다. 혈액순환을 돕고 굳은 근육과 통증을 풀어 줍니다.', for: '근육 뭉침, 목·어깨·허리 만성 통증, 관절 주변 통증' },
+        { name: '레이저치료 (틸트)', noImg: true, desc: '틸트(TILT) 레이저로 빛 에너지를 통증 부위 깊숙이 전달해, 염증과 통증을 줄이고 조직 회복을 돕는 치료입니다. 바늘 없이 피부 위에서 진행합니다.', for: '관절·힘줄 통증, 신경통, 근육통' },
       ],
 
       nonPaymentRows: [
