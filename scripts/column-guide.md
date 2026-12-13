@@ -8,10 +8,11 @@
 1. `scripts/column-topics.md`에서 위에서부터 `[ ]`인 첫 주제를 고릅니다. 그 slug가 이미 `content.js`에 있으면 `[x]`로 바꾸고 다음 주제.
 2. **홈페이지 글**: `content.js`의 `window.SN_ARTICLES`에 새 글 1편을 추가합니다.
 3. **sitemap.xml**: `https://www.smartneuro.co.kr/disease.html?d=<slug>` 한 줄을 다른 disease 줄들 끝에 추가(lastmod = 오늘).
+   그다음 **`python3 scripts/build_static.py`를 실행**합니다. AI 검색이 읽을 수 있는 글 페이지(`column/<slug>.html`), 글 목록(`column/index.html`), `llms.txt`, sitemap의 column 구간이 새로 만들어집니다.
 4. **주제 목록**: 고른 주제를 `[x]`로 바꿉니다.
 5. 검증(아래 "content.js 다루는 법")을 통과하면 **main에 바로 커밋·push**합니다. 원장님 지시로 승인 단계 없이 게시합니다. 1~3분 뒤 사이트에 반영됩니다.
    - 커밋 메시지: `원장칼럼: <제목>`
-   - push 전에 `git pull --rebase origin main`. 이 세 파일 외에는 아무것도 바꾸지 않습니다.
+   - push 전에 `git pull --rebase origin main`. 바뀌어도 되는 파일은 `content.js`, `sitemap.xml`, `scripts/column-topics.md`, `column/` 폴더, `llms.txt`뿐입니다. 기존 `column/*.html`은 새 글 페이지와 `column/index.html` 말고는 바뀌지 않아야 합니다.
    - 검증이 하나라도 실패하면 push하지 말고 보고만 합니다.
 6. **블로그 글**: 같은 주제를 네이버 블로그용으로 다시 써서 **Claude Docs 커넥터로 새 문서**를 만들어 넣습니다(제목: `블로그용 — <제목>`). 네이버는 자동 글쓰기 통로가 없어서 원장님이 복사해 직접 게시합니다. **블로그 글을 저장소 파일로 저장하지 않습니다**(저장소 파일은 홈페이지에 그대로 공개됨).
 7. 마지막에 휴대폰 알림(PushNotification)으로 짧게 알립니다: 올린 글 제목, 홈페이지 주소, 블로그 문서 링크, 원장님 확인이 필요한 점 1~2개.

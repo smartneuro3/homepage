@@ -1,0 +1,51 @@
+# 삼성스마트신경과 부산점
+
+> 신경과 전문의 3인이 진료하는 신경과의원입니다. 병원 안에 MRI·MRA(뇌, 경추·요추)를 갖추어 두통은 일차성·이차성 두통을, 어지럼증은 귀에서 오는 말초성과 뇌에서 오는 중추성을 함께 감별하고 치료합니다. 수면다원검사·양압기 치료, 정량뇌파, 비디오안진검사, 뇌혈류·경동맥초음파, 자율신경검사, 신경전도·근전도검사, 경두개자기자극(TMS), 물리치료실을 운영합니다.
+
+- 주소: 부산광역시 동래구 중앙대로 1523 SK허브스카이 2층 (동래 온천장역)
+- 대표전화: 051-558-5898
+- 진료시간: 평일 09:00–18:00 (화·목 19:00까지), 토요일 08:30–13:00, 점심시간 12:30–14:00, 일요일·법정공휴일 휴진
+- 홈페이지: https://www.smartneuro.co.kr/
+
+## 원장칼럼 (질환·검사 안내)
+
+- [혈관성 편두통](https://www.smartneuro.co.kr/column/migraine.html): 뇌 회로가 예민해져 생기는 가장 흔한 두통입니다. 원리, 유발 요인, 급성기·예방 치료까지 정리했습니다.
+- [후두신경통](https://www.smartneuro.co.kr/column/occipital.html): 뒷목과 뒤통수로 전기 오듯 찌릿한 통증이 반복되는 신경통입니다.
+- [재발성 전정장애 (전정병증)](https://www.smartneuro.co.kr/column/vestibulopathy.html): 심한 어지럼 발작이 반복되지만 검사는 정상이라는 말을 듣는 어지럼입니다.
+- [이명](https://www.smartneuro.co.kr/column/tinnitus.html): 조용할수록 더 크게 들리는 소리. 귀에서 시작해 뇌의 문제로 이어지는 과정을 설명합니다.
+- [자율신경실조증](https://www.smartneuro.co.kr/column/dysautonomia.html): 검사는 정상인데 두근거림·어지럼·소화불량이 함께 오는 자율신경 조절의 문제입니다.
+- [뇌과민증후군](https://www.smartneuro.co.kr/column/brain-hypersensitivity.html): 몸에는 이상이 없는데 뇌가 신호를 과하게 받아들여 여러 증상이 함께 나타나는 상태입니다.
+- [코골이와 수면무호흡증](https://www.smartneuro.co.kr/column/sleep-apnea.html): 자는 동안 기도가 좁아지거나 막혀 코를 골고 숨이 멈추는 질환입니다.
+- [렘수면행동장애](https://www.smartneuro.co.kr/column/rbd.html): 꿈속 행동을 실제로 하는 수면질환으로, 파킨슨병과의 관계를 꼭 알아 두셔야 합니다.
+- [군발두통](https://www.smartneuro.co.kr/column/cluster.html): 특정시기에 극심한 두통이 몰아서 발생했다가 한동안 나타나지 않는 두통입니다.
+- [삼차신경통](https://www.smartneuro.co.kr/column/trigeminal.html): 한쪽 얼굴에 전기오는 듯 찌릿한 양상의 심한 통증이 반복되는 안면통증입니다.
+- [이석증](https://www.smartneuro.co.kr/column/bppv.html): 귀 가장 안쪽인 내이의 이석기관에서 이석이 이탈하면서 생기는 질환입니다.
+- [전정신경염](https://www.smartneuro.co.kr/column/vestibular-neuritis.html): 평형을 담당하는 전정신경에 염증이 생겨 며칠씩 어지럼이 이어지는 질환입니다.
+- [메니에르병](https://www.smartneuro.co.kr/column/meniere.html): 어지럼과 함께 귀가 먹먹해지고 잘 들리지 않는 발작이 반복되는 질환입니다.
+- [전정편두통](https://www.smartneuro.co.kr/column/vestibular-migraine.html): 두통 없이 어지럼증만 반복되기도 하는, 편두통의 또 다른 얼굴입니다.
+- [지속적 체위지각 어지럼증 (PPPD)](https://www.smartneuro.co.kr/column/pppd.html): 원인 질환은 나았는데 어지럼증만 몇 달째 이어지는, 만성 어지럼증의 종착지입니다.
+- [기립성 빈맥 증후군 (POTS)](https://www.smartneuro.co.kr/column/pots.html): 일어서면 심장이 지나치게 빨리 뛰면서 어지럼과 피로가 반복되는 자율신경 질환입니다.
+- [미주신경성 실신](https://www.smartneuro.co.kr/column/vasovagal-syncope.html): 특정 상황에서 혈압과 맥박이 갑자기 떨어지며 잠깐 정신을 잃는, 가장 흔한 실신입니다.
+- [불면증](https://www.smartneuro.co.kr/column/insomnia.html): 잠들기 어렵거나 자주 깨는 일이 오래 이어져 낮 생활에 지장을 주는 상태입니다.
+- [기면증 (특발성 과다수면증)](https://www.smartneuro.co.kr/column/hypersomnia.html): 깨어 있어야 할 상황에서 갑자기 잠에 빠지는 기면증과, 자도 자도 졸린 특발성 과다수면증입니다.
+- [하지불안증후군 (주기성 사지운동증)](https://www.smartneuro.co.kr/column/restless-legs.html): 누우면 다리가 불편해 자꾸 움직이게 되고, 그 때문에 잠을 이루지 못하는 질환입니다.
+- [수면리듬장애](https://www.smartneuro.co.kr/column/circadian.html): 잠을 못 자는 것이 아니라 자는 시간대가 남들과 어긋나 생기는 수면질환입니다.
+- [벨마비](https://www.smartneuro.co.kr/column/bells-palsy.html): 한쪽 얼굴이 갑자기 움직이지 않는 말초성 안면신경마비입니다.
+- [대상포진](https://www.smartneuro.co.kr/column/shingles.html): 신경을 따라 띠 모양으로 나타나는 발진과 통증, 그리고 뒤에 남는 신경통입니다.
+- [손발떨림](https://www.smartneuro.co.kr/column/tremor.html): 손이나 발이 저절로 떨리는 증상으로, 언제 떨리는지에 따라 원인이 갈립니다.
+- [눈밑떨림](https://www.smartneuro.co.kr/column/eyelid-twitch.html): 아래 눈꺼풀이 저절로 파르르 떨리는 흔한 증상으로, 대부분 저절로 좋아집니다.
+- [수면다원검사 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-psg.html): 
+- [정량뇌파(QEEG) 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-eeg.html): 
+- [비디오안진검사(VNG) 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-vng.html): 
+- [다중수면잠복기검사(MSLT) 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-mslt.html): 
+- [뇌혈류초음파(TCD) 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-tcd.html): 
+- [경동맥초음파 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-carotid.html): 
+- [자율신경검사 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-ans.html): 
+- [유발전위검사 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-ep.html): 
+- [신경전도/근전도검사 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-ncs.html): 
+- [뇌파검사(EEG) 기본 안내](https://www.smartneuro.co.kr/column/exam-eeg-basic.html): 
+- [경두개자기자극(TMS) 치료](https://www.smartneuro.co.kr/column/tms.html): 자기장으로 뇌의 특정 부위를 자극하는 비침습적 치료로, 자율신경장애·이명·두통·우울증 치료에 사용합니다.
+- [긴장형두통](https://www.smartneuro.co.kr/column/tension.html): 머리를 띠로 조이듯 묵직하게 아픈, 가장 흔한 두통입니다. 스트레스·자세·수면과 밀접합니다.
+- [경추성두통](https://www.smartneuro.co.kr/column/cervicogenic.html): 목뼈와 목 주변 조직의 문제가 머리 통증으로 이어지는 두통입니다. 목 움직임과 자세에 따라 달라집니다.
+- [MRI·MRA 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-mri.html): 
+- [이차성 두통](https://www.smartneuro.co.kr/column/secondary-headache.html): 뇌나 몸의 다른 병 때문에 생기는 두통입니다. 예전과 다른 두통이라면 진찰로 위험 신호를 살피고, 필요하면 MRI·MRA로 원인을 확인합니다.
