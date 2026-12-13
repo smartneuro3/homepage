@@ -49,3 +49,4 @@
 - [경추성두통](https://www.smartneuro.co.kr/column/cervicogenic.html): 목뼈와 목 주변 조직의 문제가 머리 통증으로 이어지는 두통입니다. 목 움직임과 자세에 따라 달라집니다.
 - [MRI·MRA 자세히 알아보기](https://www.smartneuro.co.kr/column/exam-mri.html): 
 - [이차성 두통](https://www.smartneuro.co.kr/column/secondary-headache.html): 뇌나 몸의 다른 병 때문에 생기는 두통입니다. 예전과 다른 두통이라면 진찰로 위험 신호를 살피고, 필요하면 MRI·MRA로 원인을 확인합니다.
+- [중추성 어지럼증](https://www.smartneuro.co.kr/column/central-vertigo.html): 귀가 아니라 뇌간·소뇌 등 뇌의 문제로 생기는 어지럼증입니다. 진찰과 비디오안진검사로 귀와 뇌를 가리고, 필요하면 MRI·MRA로 원인을 확인합니다.

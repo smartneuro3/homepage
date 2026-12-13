@@ -13,7 +13,7 @@ parent는 칼럼 분류입니다: headache(두통), dizziness(어지럼증), sle
 
 ## 1순위 — 강점(두통·어지럼증) + 실적(MRI·수면다원검사·물리치료) 번갈아
 - [x] 이차성 두통 — 두통 뒤에 숨은 원인을 찾아야 할 때 (MRI) | headache | secondary-headache
-- [ ] 중추성 어지럼증 — 귀가 아니라 뇌에서 오는 어지럼증 (MRI) | dizziness | central-vertigo
+- [x] 중추성 어지럼증 — 귀가 아니라 뇌에서 오는 어지럼증 (MRI) | dizziness | central-vertigo
 - [ ] 목 디스크(경추 추간판탈출증) — 팔이 저리고 아플 때 (MRI·물리치료) | peripheral | cervical-disc
 - [ ] 수면다원검사, 이런 분은 받아 보세요 — 코골이·무호흡·잠꼬대·낮 졸음 | sleep | psg-who
 - [ ] 이런 두통은 바로 병원에 — 위험 신호 두통 | headache | headache-red-flags
