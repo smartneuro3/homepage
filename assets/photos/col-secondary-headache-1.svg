@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect width="720" height="560" fill="#fcfbf8"/>
+  <text x="360" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="#25303b">이차성 두통 — 두통 뒤에 숨은 원인은 어디에?</text>
+  <text x="360" y="64" text-anchor="middle" font-size="14" fill="#6b7480">머리 안과 머리 주변의 여러 곳이 두통의 원인이 될 수 있습니다</text>
+
+  <!-- 머리 옆모습 (오른쪽을 봄) -->
+  <g transform="translate(360 300)">
+    <path d="M-150,40 C-170,-40 -150,-150 -40,-185 C60,-215 150,-160 160,-70 C165,-40 158,-20 170,0 C182,18 188,30 176,38 C168,44 160,46 162,58 C164,70 158,76 152,82 C158,92 150,104 140,108 C130,112 120,112 112,120 C100,134 70,140 40,136 L30,180 L-80,180 L-82,110 C-120,95 -142,72 -150,40 Z"
+          fill="#fdeee6" stroke="#d8a68a" stroke-width="3"/>
+    <!-- 뇌 -->
+    <path d="M-128,10 C-140,-60 -110,-140 -30,-160 C50,-178 120,-135 128,-70 C132,-35 112,-5 80,5 C40,18 -20,20 -60,30 C-95,38 -122,32 -128,10 Z"
+          fill="#f3d9e4" stroke="#c98aa6" stroke-width="2.5"/>
+    <path d="M-90,-90 C-60,-110 -20,-100 0,-120 M-40,-40 C-10,-60 30,-50 60,-70 M-100,-20 C-80,-30 -60,-20 -40,-30 M20,-140 C40,-120 70,-125 90,-100" fill="none" stroke="#c98aa6" stroke-width="2" stroke-linecap="round"/>
+    <!-- 뇌혈관 -->
+    <path d="M-30,60 C-20,20 10,0 40,-20 M10,0 C-10,-30 -40,-50 -70,-60 M40,-20 C70,-30 90,-50 100,-80" fill="none" stroke="#d6453d" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="40" cy="-20" r="7" fill="#d6453d"/>
+    <!-- 눈 -->
+    <ellipse cx="128" cy="-10" rx="12" ry="7" fill="#ffffff" stroke="#8a6a58" stroke-width="2"/>
+    <circle cx="132" cy="-10" r="4" fill="#5a4a40"/>
+    <!-- 부비동 -->
+    <ellipse cx="118" cy="40" rx="18" ry="12" fill="#e1eef8" stroke="#6b9bc8" stroke-width="2"/>
+    <!-- 턱관절 -->
+    <circle cx="20" cy="70" r="11" fill="#fff6d6" stroke="#c9a23c" stroke-width="2.5"/>
+    <!-- 목뼈 -->
+    <g fill="#ffffff" stroke="#9aa5b1" stroke-width="2">
+      <rect x="-52" y="92" width="34" height="18" rx="5"/>
+      <rect x="-52" y="116" width="34" height="18" rx="5"/>
+      <rect x="-52" y="140" width="34" height="18" rx="5"/>
+      <rect x="-52" y="164" width="34" height="14" rx="5"/>
+    </g>
+  </g>
+
+  <!-- 설명과 위치를 잇는 선 -->
+  <g stroke-width="2" fill="none" stroke-dasharray="4 3">
+    <path d="M200,138 L392,276" stroke="#d6453d"/>
+    <path d="M200,208 L300,205" stroke="#b05c86"/>
+    <path d="M130,448 L290,448" stroke="#6b7480"/>
+    <path d="M552,206 L500,286" stroke="#7a6a5e"/>
+    <path d="M552,276 L498,338" stroke="#4f83b5"/>
+    <path d="M552,346 L392,370" stroke="#b38a1f"/>
+  </g>
+  <g>
+    <circle cx="400" cy="280" r="6" fill="#d6453d"/>
+    <circle cx="304" cy="205" r="6" fill="#b05c86"/>
+    <circle cx="294" cy="448" r="6" fill="#6b7480"/>
+  </g>
+
+  <!-- 설명: 왼쪽 -->
+  <g font-size="14" fill="#25303b">
+    <circle cx="34" cy="128" r="11" fill="#d6453d"/><text x="34" y="133" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">1</text>
+    <text x="52" y="126" font-weight="800">뇌혈관</text>
+    <text x="52" y="145" fill="#4b5562">뇌동맥류·출혈·뇌경색</text>
+
+    <circle cx="34" cy="198" r="11" fill="#b05c86"/><text x="34" y="203" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">2</text>
+    <text x="52" y="196" font-weight="800">뇌 조직</text>
+    <text x="52" y="215" fill="#4b5562">종양·염증·압력 변화</text>
+
+    <circle cx="34" cy="438" r="11" fill="#6b7480"/><text x="34" y="443" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">6</text>
+    <text x="52" y="436" font-weight="800">목뼈</text>
+    <text x="52" y="455" fill="#4b5562">경추성두통</text>
+  </g>
+  <!-- 설명: 오른쪽 -->
+  <g font-size="14" fill="#25303b">
+    <circle cx="560" cy="198" r="11" fill="#7a6a5e"/><text x="560" y="203" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">3</text>
+    <text x="578" y="196" font-weight="800">눈</text>
+    <text x="578" y="215" fill="#4b5562">급성 녹내장</text>
+
+    <circle cx="560" cy="268" r="11" fill="#4f83b5"/><text x="560" y="273" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">4</text>
+    <text x="578" y="266" font-weight="800">부비동(코 옆 빈 곳)</text>
+    <text x="578" y="285" fill="#4b5562">부비동염(축농증)</text>
+
+    <circle cx="560" cy="338" r="11" fill="#b38a1f"/><text x="560" y="343" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">5</text>
+    <text x="578" y="336" font-weight="800">턱관절</text>
+    <text x="578" y="355" fill="#4b5562">턱관절 장애</text>
+  </g>
+
+  <rect x="40" y="496" width="640" height="44" rx="8" fill="#e8f1fa" stroke="#1f6fb5" stroke-width="1.2"/>
+  <text x="360" y="523" text-anchor="middle" font-size="14" font-weight="700" fill="#174f82">이 밖에 진통제 과용, 수면무호흡, 심한 고혈압도 두통의 원인이 됩니다</text>
+</svg>
