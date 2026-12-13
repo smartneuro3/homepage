@@ -10,6 +10,7 @@ ChatGPT·Perplexity·Claude 같은 AI 검색의 수집 프로그램에는 빈 �
 - column/index.html   : 전체 글 목록
 - llms.txt            : AI용 병원 소개 + 글 목록
 - sitemap.xml         : <!-- column-static --> 구간을 새로 씀
+- columns·disease·exam·clinic·tms.html : <!-- column-links --> 구간(noscript 글 링크)을 새로 씀
 
 사용법: 저장소 맨 위 폴더에서  python3 scripts/build_static.py
 글을 추가·수정한 뒤 매번 실행하고, 바뀐 파일을 함께 커밋합니다.
@@ -279,6 +280,26 @@ def update_sitemap(arts):
     open(path, 'w', encoding='utf-8').write(s)
 
 
+LINK_PAGES = ['columns.html', 'disease.html', 'exam.html', 'clinic.html', 'tms.html']
+
+
+def update_link_pages(arts):
+    """자바스크립트로 그려지는 페이지에도, 자바스크립트를 실행하지 않는 AI 수집 프로그램이
+    따라갈 수 있는 글 목록 링크(noscript)를 넣습니다."""
+    items = ''.join('<li><a href="./column/%s.html">%s</a></li>' % (esc(sl), esc(a['title'])) for sl, a in arts.items())
+    block = ('<!-- column-links start --><noscript><p>삼성스마트신경과 부산점 원장칼럼(질환·검사 안내): '
+             '<a href="./column/">전체 글 목록</a></p><ul>%s</ul></noscript><!-- column-links end -->' % items)
+    for name in LINK_PAGES:
+        path = os.path.join(ROOT, name)
+        t = open(path, encoding='utf-8').read()
+        if '<!-- column-links start -->' in t:
+            t = re.sub(r'<!-- column-links start -->.*?<!-- column-links end -->', lambda m: block, t, flags=re.S)
+        else:
+            assert t.count('<body>\n') == 1, name
+            t = t.replace('<body>\n', '<body>\n' + block + '\n', 1)
+        open(path, 'w', encoding='utf-8').write(t)
+
+
 def main():
     arts = load_articles()
     os.makedirs(OUT, exist_ok=True)
@@ -294,6 +315,7 @@ def main():
     with open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8') as f:
         f.write(llms_txt(arts))
     update_sitemap(arts)
+    update_link_pages(arts)
     print('글 페이지 %d개 + 목록 + llms.txt + sitemap 갱신' % len(arts))
 
 
