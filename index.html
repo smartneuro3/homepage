@@ -160,6 +160,7 @@
       <sc-for list="{{ heroPhotos }}" as="photo" hint-placeholder-count="6">
         <div style="position:absolute; inset:0; opacity:{{ photo.opacity }}; transition:opacity 1s ease; pointer-events:{{ photo.pointerEvents }}; background:{{ photo.bg }};">
           <x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,320px" id="{{ photo.id }}" src="./assets/photos/{{ photo.id }}.webp" shape="rect" fit="{{ photo.fit }}" placeholder="병원 전경 사진 {{ photo.n }}"></x-import>
+          <div style="display:{{ photo.capDisplay }}; position:absolute; top:0; left:0; right:0; z-index:4; padding:12px 20px; background:linear-gradient(oklch(22% 0.04 250 / 0.72), oklch(22% 0.04 250 / 0)); color:#fff; font-size:17px; font-weight:800; letter-spacing:-0.3px; text-shadow:0 1px 3px rgb(0 0 0 / 0.4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ photo.caption }}</div>
         </div>
       </sc-for>
       <div style="position:absolute; bottom:16px; left:50%; transform:translateX(-50%); display:flex; gap:8px; z-index:5;">
@@ -734,10 +735,11 @@ class Component extends DCLogic {
     // 첫 장은 의료진 3인 사진: 가로로 긴 사진이라 잘리지 않게 contain + 사진 배경색으로 여백을 채웁니다.
     const heroPhotos = [
       { id: 'hero-photo-doctors', fit: 'contain', bg: 'linear-gradient(#f6f8fb, #e0e8f4)' },
-      { id: 'hero-photo-mri' }, { id: 'hero-photo-psg' },
-      { id: 'hero-photo-1' }, { id: 'hero-photo-2' }, { id: 'hero-photo-3' },
+      { id: 'hero-photo-mri', caption: 'MRI 도입' }, { id: 'hero-photo-psg', caption: '수면검사실 리뉴얼' },
+      { id: 'hero-photo-1', caption: '대기실 1' }, { id: 'hero-photo-2', caption: '대기실 2' }, { id: 'hero-photo-3', caption: '상담실' },
     ].map((p, i) => ({
-      fit: 'cover', bg: 'transparent', ...p,
+      fit: 'cover', bg: 'transparent', caption: '', ...p,
+      capDisplay: p.caption ? 'block' : 'none',
       n: i + 1,
       opacity: i === this.state.heroIdx ? 1 : 0,
       pointerEvents: i === this.state.heroIdx ? 'auto' : 'none',
