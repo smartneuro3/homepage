@@ -51,3 +51,4 @@
 - [이차성 두통](https://www.smartneuro.co.kr/column/secondary-headache.html): 뇌나 몸의 다른 병 때문에 생기는 두통입니다. 예전과 다른 두통이라면 진찰로 위험 신호를 살피고, 필요하면 MRI·MRA로 원인을 확인합니다.
 - [중추성 어지럼증](https://www.smartneuro.co.kr/column/central-vertigo.html): 귀가 아니라 뇌간·소뇌 등 뇌의 문제로 생기는 어지럼증입니다. 진찰과 비디오안진검사로 귀와 뇌를 가리고, 필요하면 MRI·MRA로 원인을 확인합니다.
 - [목 디스크(경추 추간판탈출증)](https://www.smartneuro.co.kr/column/cervical-disc.html): 목뼈 사이 디스크가 밀려 나와 신경뿌리를 눌러 목·어깨·팔이 저리고 아픈 병입니다. 진찰로 원인 위치를 가리고, 필요하면 경추 MRI와 신경전도·근전도검사로 확인한 뒤 약물·물리치료를 계획합니다.
+- [수면다원검사, 이런 분은 받아 보세요](https://www.smartneuro.co.kr/column/psg-who.html): 코골이·무호흡, 꿈을 행동으로 옮기는 잠꼬대, 낮의 심한 졸음이 있다면 수면다원검사로 자는 동안의 뇌파·호흡·움직임을 확인합니다. 어떤 분께 검사가 필요한지와 결과에 따른 치료를 정리했습니다.
