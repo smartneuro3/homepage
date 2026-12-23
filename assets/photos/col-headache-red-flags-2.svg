@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7480"/></marker>
+  </defs>
+  <rect width="720" height="620" fill="#fcfbf8"/>
+  <text x="360" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="#25303b">두통의 위험 신호 — 어디로 가야 할까요</text>
+
+  <!-- 1 -->
+  <rect x="180" y="60" width="360" height="56" rx="10" fill="#ffffff" stroke="#c9d2dc" stroke-width="1.5"/>
+  <text x="360" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#25303b">두통이 있을 때</text>
+  <text x="360" y="106" text-anchor="middle" font-size="13" fill="#6b7480">아래 신호가 있는지 먼저 살펴보세요</text>
+
+  <line x1="300" y1="116" x2="140" y2="168" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="360" y1="116" x2="360" y2="168" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="420" y1="116" x2="580" y2="168" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- left: emergency -->
+  <rect x="20" y="172" width="220" height="160" rx="10" fill="#fff4f2" stroke="#d6453d" stroke-width="1.5"/>
+  <text x="130" y="200" text-anchor="middle" font-size="17" font-weight="700" fill="#a3271f">바로 119·응급실</text>
+  <text x="130" y="230" text-anchor="middle" font-size="13" fill="#7a3a33">벼락처럼 터지는 두통</text>
+  <text x="130" y="254" text-anchor="middle" font-size="13" fill="#7a3a33">마비·말 어눌함</text>
+  <text x="130" y="278" text-anchor="middle" font-size="13" fill="#7a3a33">열·목 뻣뻣함·의식 흐림</text>
+  <text x="130" y="302" text-anchor="middle" font-size="13" fill="#7a3a33">머리 다친 뒤 악화·구토</text>
+
+  <!-- middle: neurology soon -->
+  <rect x="250" y="172" width="220" height="160" rx="10" fill="#fbeee7" stroke="#b4532a" stroke-width="1.5"/>
+  <text x="360" y="200" text-anchor="middle" font-size="17" font-weight="700" fill="#8c3d1c">며칠 안에 신경과로</text>
+  <text x="360" y="230" text-anchor="middle" font-size="13" fill="#7a4a35">40세 이후 처음 생긴 두통</text>
+  <text x="360" y="254" text-anchor="middle" font-size="13" fill="#7a4a35">양상 변화·점점 악화</text>
+  <text x="360" y="278" text-anchor="middle" font-size="13" fill="#7a4a35">기침·자세에 따라 달라짐</text>
+  <text x="360" y="302" text-anchor="middle" font-size="13" fill="#7a4a35">암·항응고제 치료 중</text>
+
+  <!-- right: primary headache -->
+  <rect x="480" y="172" width="220" height="160" rx="10" fill="#e6f4f1" stroke="#2a8a7e" stroke-width="1.5"/>
+  <text x="590" y="200" text-anchor="middle" font-size="17" font-weight="700" fill="#1f6b62">진료로 관리</text>
+  <text x="590" y="230" text-anchor="middle" font-size="13" fill="#3e6f69">늘 비슷한 양상의 두통</text>
+  <text x="590" y="254" text-anchor="middle" font-size="13" fill="#3e6f69">일상이 힘들 만큼 잦음</text>
+  <text x="590" y="278" text-anchor="middle" font-size="13" fill="#3e6f69">진통제를 자주 먹음</text>
+  <text x="590" y="302" text-anchor="middle" font-size="13" fill="#3e6f69">편두통·긴장형두통 치료</text>
+
+  <line x1="360" y1="332" x2="360" y2="370" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="590" y1="332" x2="520" y2="370" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- exam -->
+  <rect x="150" y="372" width="420" height="56" rx="10" fill="#e8f1fa" stroke="#1f6fb5" stroke-width="1.5"/>
+  <text x="360" y="398" text-anchor="middle" font-size="17" font-weight="700" fill="#174f82">신경학적 진찰 → 필요하면 뇌 MRI·MRA</text>
+  <text x="360" y="418" text-anchor="middle" font-size="13" fill="#3d5f80">같은 병원에서 원인을 확인합니다</text>
+
+  <line x1="300" y1="428" x2="230" y2="462" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="420" y1="428" x2="490" y2="462" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- results -->
+  <rect x="100" y="464" width="250" height="70" rx="10" fill="#ffffff" stroke="#c9d2dc" stroke-width="1.5"/>
+  <text x="225" y="491" text-anchor="middle" font-size="15" font-weight="700" fill="#25303b">원인 발견</text>
+  <text x="225" y="514" text-anchor="middle" font-size="13" fill="#6b7480">원인 치료, 필요하면 협진 의뢰</text>
+
+  <rect x="370" y="464" width="250" height="70" rx="10" fill="#ffffff" stroke="#c9d2dc" stroke-width="1.5"/>
+  <text x="495" y="491" text-anchor="middle" font-size="15" font-weight="700" fill="#25303b">뇌에 이상 없음</text>
+  <text x="495" y="514" text-anchor="middle" font-size="13" fill="#6b7480">일차성 두통으로 치료 계획</text>
+
+  <rect x="40" y="554" width="640" height="44" rx="8" fill="#fff4f2" stroke="#d6453d" stroke-width="1.2"/>
+  <text x="360" y="581" text-anchor="middle" font-size="14" font-weight="700" fill="#a3271f">위험 신호가 곧 위험한 병은 아니지만, 확인하고 넘어가야 하는 두통입니다</text>
+</svg>
