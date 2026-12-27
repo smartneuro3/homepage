@@ -17,7 +17,7 @@ parent는 칼럼 분류입니다: headache(두통), dizziness(어지럼증), sle
 - [x] 목 디스크(경추 추간판탈출증) — 팔이 저리고 아플 때 (MRI·물리치료) | peripheral | cervical-disc
 - [x] 수면다원검사, 이런 분은 받아 보세요 — 코골이·무호흡·잠꼬대·낮 졸음 | sleep | psg-who
 - [x] 이런 두통은 바로 병원에 — 위험 신호 두통 | headache | headache-red-flags
-- [ ] 허리 디스크와 좌골신경통 — 다리가 당기고 저릴 때 (MRI·물리치료) | peripheral | lumbar-disc
+- [x] 허리 디스크와 좌골신경통 — 다리가 당기고 저릴 때 (MRI·물리치료) | peripheral | lumbar-disc
 - [ ] 귀 어지럼증과 뇌 어지럼증, 어떻게 구별하나요 — 비디오안진검사와 MRI | dizziness | peripheral-vs-central
 - [ ] 수면무호흡과 아침 두통 (수면다원검사) | headache | sleep-apnea-headache
 - [ ] 두통, 언제 MRI를 찍어야 하나요 | headache | headache-mri
