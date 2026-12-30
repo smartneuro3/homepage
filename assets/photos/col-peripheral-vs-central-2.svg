@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7480"/></marker>
+  </defs>
+  <rect width="720" height="600" fill="#fcfbf8"/>
+  <text x="360" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="#25303b">귀 어지럼증과 뇌 어지럼증 — 한눈에 비교</text>
+
+  <!-- 1 -->
+  <rect x="130" y="60" width="460" height="74" rx="10" fill="#e8f1fa" stroke="#1f6fb5" stroke-width="1.5"/>
+  <text x="360" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#174f82">진료실에서 먼저 묻는 세 가지</text>
+  <text x="360" y="107" text-anchor="middle" font-size="14" fill="#3d5f80">① 얼마나 오래 가나요  ② 언제 심해지나요</text>
+  <text x="360" y="126" text-anchor="middle" font-size="14" fill="#3d5f80">③ 함께 오는 증상이 있나요</text>
+
+  <line x1="280" y1="134" x2="195" y2="176" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="440" y1="134" x2="525" y2="176" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- left -->
+  <rect x="30" y="178" width="320" height="210" rx="10" fill="#e6f4f1" stroke="#2a8a7e" stroke-width="1.5"/>
+  <text x="190" y="206" text-anchor="middle" font-size="18" font-weight="800" fill="#1f6b62">귀(말초성) 어지럼증</text>
+  <text x="48" y="238" font-size="14" fill="#2f5f59">· 빙글빙글 돌고 구역·구토가 심함</text>
+  <text x="48" y="264" font-size="14" fill="#2f5f59">· 벽을 짚으면 걸을 수 있음</text>
+  <text x="48" y="290" font-size="14" fill="#2f5f59">· 귀 먹먹함·이명이 올 수 있음</text>
+  <text x="48" y="316" font-size="14" fill="#2f5f59">· 눈 떨림이 한 방향으로 일정</text>
+  <text x="48" y="352" font-size="13" font-weight="700" fill="#1f6b62">예: 이석증·전정신경염·메니에르병</text>
+
+  <!-- right -->
+  <rect x="370" y="178" width="320" height="210" rx="10" fill="#fbeee7" stroke="#b4532a" stroke-width="1.5"/>
+  <text x="530" y="206" text-anchor="middle" font-size="18" font-weight="800" fill="#8c3d1c">뇌(중추성) 어지럼증</text>
+  <text x="388" y="238" font-size="14" fill="#6e3f2b">· 도는 느낌보다 휘청거림일 수 있음</text>
+  <text x="388" y="264" font-size="14" fill="#6e3f2b">· 혼자 서고 걷기가 유난히 힘듦</text>
+  <text x="388" y="290" font-size="14" fill="#6e3f2b">· 겹쳐 보임·말 어눌함·한쪽 마비</text>
+  <text x="388" y="316" font-size="14" fill="#6e3f2b">· 눈 떨림 방향이 바뀌거나 위아래</text>
+  <text x="388" y="352" font-size="13" font-weight="700" fill="#8c3d1c">예: 뇌경색·전정편두통 등</text>
+
+  <line x1="190" y1="388" x2="190" y2="424" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="530" y1="388" x2="530" y2="424" stroke="#6b7480" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- next steps -->
+  <rect x="30" y="426" width="320" height="78" rx="10" fill="#ffffff" stroke="#c9d2dc" stroke-width="1.5"/>
+  <text x="190" y="454" text-anchor="middle" font-size="16" font-weight="700" fill="#25303b">원인에 맞춰 바로 치료</text>
+  <text x="190" y="476" text-anchor="middle" font-size="13" fill="#6b7480">이석정복술·약·전정재활운동</text>
+  <text x="190" y="494" text-anchor="middle" font-size="13" fill="#6b7480">(이석증은 MRI에 보이지 않습니다)</text>
+
+  <rect x="370" y="426" width="320" height="78" rx="10" fill="#ffffff" stroke="#c9d2dc" stroke-width="1.5"/>
+  <text x="530" y="454" text-anchor="middle" font-size="16" font-weight="700" fill="#25303b">같은 병원에서 뇌 MRI·MRA</text>
+  <text x="530" y="476" text-anchor="middle" font-size="13" fill="#6b7480">소뇌·뇌간과 뒤쪽 뇌혈관 확인</text>
+  <text x="530" y="494" text-anchor="middle" font-size="13" fill="#6b7480">결과에 따라 치료·협진 의뢰</text>
+
+  <rect x="30" y="530" width="660" height="48" rx="8" fill="#fff4f2" stroke="#d6453d" stroke-width="1.2"/>
+  <text x="360" y="559" text-anchor="middle" font-size="14" font-weight="700" fill="#a3271f">어지럼과 함께 마비·말 어눌함·물체가 둘로 보임이 생기면 바로 119·응급실로</text>
+</svg>
