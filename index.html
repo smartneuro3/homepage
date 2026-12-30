@@ -828,7 +828,7 @@ class Component extends DCLogic {
           title: '신경과 전문의',
           tag: '뇌혈관질환·\u200b두통·\u200b어지러움·\u200b수면장애·\u200b자율신경장애',
           hasSchedule: true,
-          scheduleNote: '수요일 오후 휴진, 토요일은 1·3·5주에 진료합니다. (2027년 1월부터)',
+          scheduleNote: '수요일 오후 휴진, 토요일은 1·3·5주에 진료합니다. (2027년 1월은 2·16·23일)',
           schedule: [
             { label: '오전', days: [ON, ON, ON, ON, ON, HALF] },
             { label: '오후', days: [ON, ON, OFF, ON, ON, OFF] },
@@ -850,7 +850,7 @@ class Component extends DCLogic {
           title: '신경과 전문의',
           tag: '말초신경·\u200b치매·\u200b두통·\u200b어지러움·\u200b수면장애·\u200b자율신경장애',
           hasSchedule: true,
-          scheduleNote: '토요일은 2·4주에 진료합니다.',
+          scheduleNote: '토요일은 2·4주에 진료합니다. (2027년 1월은 9·30일)',
           schedule: [
             { label: '오전', days: [ON, ON, ON, OFF, ON, HALF] },
             { label: '오후', days: [ON, OFF, ON, ON, ON, OFF] },
@@ -975,6 +975,8 @@ class Component extends DCLogic {
   .sn-sch .name { font-family:'NanumSquareNeo','Noto Sans KR',sans-serif; font-size:16px; font-weight:900; color:oklch(24% 0.02 250); }
   .sn-sch .name small { font-size:11.5px; font-weight:700; color:oklch(50% 0.02 250); margin-left:2px; }
   .sn-sch .off { display:inline-block; font-size:11px; font-weight:800; color:#b42f2f; background:#fde3e3; border:1px solid #f4b8b8; border-radius:5px; padding:1px 6px; margin:2px 0 1px; }
+  .sn-sch .off { margin-right:4px; }
+  .sn-sch .off.extra { color:oklch(42% 0.13 248); background:oklch(95% 0.03 248); border-color:oklch(84% 0.06 248); }
   .sn-sch table { width:100%; border-collapse:collapse; margin-top:4px; table-layout:fixed; }
   .sn-sch th, .sn-sch td { border:1px solid #e6e9ee; text-align:center; font-size:11.5px; padding:3px 0; line-height:1.25; }
   .sn-sch th { background:#f6f7f9; font-weight:800; color:oklch(38% 0.02 250); }
@@ -999,9 +1001,9 @@ class Component extends DCLogic {
       <div class="txt"><b style="color:oklch(30% 0.02 250); font-size:15px;">황재춘 원장 토요일 진료 안내</b><br>2027년 1월부터 매월 <b style="color:#b42f2f;">둘째·넷째 토요일은 휴진</b>합니다.</div>
       <div style="flex-shrink:0; margin:8px 18px 0; border:1px solid #e6e9ee; border-radius:10px; overflow:hidden; text-align:center; font-size:13px;">
         <div style="padding:10px 8px; background:#fde3e3; color:#b42f2f;"><b style="font-size:15px;">2·4주 토요일 휴진</b><br><span data-sat-off></span></div>
-        <div style="padding:10px 8px; background:oklch(95% 0.03 248); color:oklch(40% 0.13 248);"><b style="font-size:15px;">1·3·5주 토요일 진료</b><br>08:30–13:00</div>
+        <div style="padding:10px 8px; background:oklch(95% 0.03 248); color:oklch(40% 0.13 248);"><b style="font-size:15px;">1·3·5주 토요일 진료</b><br><span data-sat-on></span></div>
       </div>
-      <div class="txt">2·4주 토요일에도 병원은 진료하며, 다른 원장님께 진료받으실 수 있습니다.</div>
+      <div class="txt">휴진하는 토요일에도 병원은 진료하며(08:30–13:00), 다른 원장님께 진료받으실 수 있습니다.</div>
       <a class="more" href="#doctors" data-close style="background:oklch(95% 0.03 20); color:oklch(42% 0.12 20);">원장별 진료시간 보기 &gt;</a>
     </div>
     <div class="foot"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>
@@ -1068,9 +1070,19 @@ class Component extends DCLogic {
   var DOCTOR_OFF = {
     '2026-12-21': ['여승현'],
     '2026-12-26': ['황재춘'],
+    '2027-01-09': ['황재춘'], '2027-01-30': ['황재춘'],
     '2027-01-20': ['여승현'], '2027-01-21': ['여승현'], '2027-01-22': ['여승현'], '2027-01-23': ['여승현']
   };
 
+  /* 평소 휴진 시간에 특별히 진료하는 날 */
+  var DOCTOR_EXTRA = {
+    '2027-01-20': { '황재춘': '오후 진료' },
+    '2027-01-21': { '은정익': '종일 진료' }
+  };
+  /* 토요일 근무가 평소 주차와 다른 달: 진료하는 토요일 날짜 */
+  var SAT_WORK = {
+    '2027-01': { '황재춘': [2, 16, 23], '여승현': [9, 30] }
+  };
   /* 다음 달 일정을 미리 보여 줄 때: '보여 줄 달': '이 날짜부터' */
   var SHOW_EARLY = { '2027-01': '2026-12-30' };
 
@@ -1110,6 +1122,7 @@ class Component extends DCLogic {
   var next = new Date(Y, M + 1, 1), early = SHOW_EARLY[next.getFullYear() + '-' + pad(next.getMonth() + 1)];
   if (early && Y + '-' + pad(M + 1) + '-' + pad(today.getDate()) >= early) { Y = next.getFullYear(); M = next.getMonth(); }
   var prefix = Y + '-' + pad(M + 1) + '-';
+  var satWork = SAT_WORK[prefix.slice(0, 7)] || {};
   function inMonth(obj) { return Object.keys(obj).filter(function (k) { return k.indexOf(prefix) === 0; }).sort(); }
   /* 이어지는 날짜는 '20~23일'로 묶어 적습니다 */
   function offLabel(keys) {
@@ -1120,7 +1133,7 @@ class Component extends DCLogic {
     });
     return runs.map(function (g) { return g.from === g.to ? dayLabel(g.key) : g.from + '~' + g.to + '일'; }).join(', ');
   }
-  function dayLabel(k) { var d = new Date(k + 'T00:00:00'); return d.getDate() + '일 ' + WD[d.getDay()] + '요일'; }
+  function dayLabel(k) { var d = new Date(k + 'T00:00:00'); return d.getDate() + '일(' + WD[d.getDay()] + ')'; }
   wrap.querySelector('[data-sch-title]').textContent = Y + '년 ' + (M + 1) + '월 진료일정';
   var notes = inMonth(HOLIDAYS).map(function (k) { return HOLIDAYS[k] + '(' + Number(k.slice(8)) + '일) 휴진'; })
     .concat(inMonth(HALF_DAYS).map(function (k) { return HALF_DAYS[k] + '(' + Number(k.slice(8)) + '일) 오전 진료'; }));
@@ -1128,20 +1141,29 @@ class Component extends DCLogic {
   sch.querySelector('[data-sch-notice]').style.display = notes.length ? '' : 'none';
   sch.querySelector('[data-sch-docs]').innerHTML = DOCTORS.map(function (doc) {
     var offs = inMonth(DOCTOR_OFF).filter(function (k) { return DOCTOR_OFF[k].indexOf(doc.name) >= 0; });
+    var extras = inMonth(DOCTOR_EXTRA).filter(function (k) { return DOCTOR_EXTRA[k][doc.name]; })
+      .map(function (k) { return dayLabel(k) + ' ' + DOCTOR_EXTRA[k][doc.name]; });
+    var satDays = satWork[doc.name], sat = satDays ? satDays.map(function (n) { return n + '일'; }).join('<br>') + '<br>진료' : doc.sat;
     var head = '<tr><th></th>' + ['월', '화', '수', '목', '금', '토'].map(function (w) { return '<th>' + w + '</th>'; }).join('') + '</tr>';
     var body = doc.rows.map(function (r, ri) {
       var cells = r[1].split('').map(function (c) { return c === 'O' ? '<td class="o">O</td>' : c === 'X' ? '<td class="x">X</td>' : '<td></td>'; }).join('');
-      if (doc.sat && ri === 0) cells += '<td class="sat" rowspan="' + doc.rows.length + '">' + doc.sat + '</td>';
+      if (sat && ri === 0) cells += '<td class="sat" rowspan="' + doc.rows.length + '">' + sat + '</td>';
       return '<tr><td class="lb">' + r[0] + '</td>' + cells + '</tr>';
     }).join('');
     return '<div class="doc"><div class="ph"><img src="./assets/photos/' + doc.photo + '" alt="' + doc.name + ' 원장" loading="lazy"></div><div class="info">'
-      + '<div class="name">' + doc.name + '<small>원장</small>' + (offs.length ? '<span class="off">' + offLabel(offs) + ' 휴진</span>' : '') + '</div>'
+      + '<div class="name">' + doc.name + '<small>원장</small>' + (offs.length ? '<span class="off">' + offLabel(offs) + ' 휴진</span>' : '') + (extras.length ? '<span class="off extra">' + extras.join(', ') + '</span>' : '') + '</div>'
       + '<table>' + head + body + '</table></div></div>';
   }).join('');
 
-  /* 황재춘 원장 토요일 안내: 보여 주는 달의 2·4주 토요일 날짜 */
-  var firstSat = 1 + (6 - new Date(Y, M, 1).getDay());
-  wrap.querySelector('[data-sat-off]').textContent = (M + 1) + '월 ' + (firstSat + 7) + '일 · ' + (firstSat + 21) + '일';
+  /* 황재춘 원장 토요일 안내: 보여 주는 달의 휴진·진료 토요일 (평소 2·4주 휴진, SAT_WORK 가 있으면 그 날짜대로) */
+  var satOn = [], satOff = [];
+  for (var n = 1 + (6 - new Date(Y, M, 1).getDay()), w = 1, last = new Date(Y, M + 1, 0).getDate(); n <= last; n += 7, w++) {
+    if (HOLIDAYS[prefix + pad(n)]) continue;
+    var on = satWork['황재춘'] ? satWork['황재춘'].indexOf(n) >= 0 : w % 2 === 1;
+    (on ? satOn : satOff).push(n);
+  }
+  wrap.querySelector('[data-sat-off]').textContent = (M + 1) + '월은 ' + satOff.join('·') + '일 휴진';
+  wrap.querySelector('[data-sat-on]').textContent = (M + 1) + '월은 ' + satOn.join('·') + '일 진료';
 
   /* 넓은 화면은 한꺼번에, 좁은 화면은 하나씩 */
   if (pops.some(function (p) { return !p.hidden; })) setTimeout(function () { wrap.classList.add('show'); refresh(); }, 600);

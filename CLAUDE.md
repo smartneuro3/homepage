@@ -30,6 +30,7 @@
 ## 자주 하는 작업
 
 - 휴진일 추가: `index.html`의 `DOCTOR_OFF`에 `'YYYY-MM-DD': ['이름']`
+- 평소 휴진 시간에 특별히 진료: `DOCTOR_EXTRA` / 토요일 근무가 평소 주차와 다른 달: `SAT_WORK`(진료하는 토요일 날짜, 토요일 안내 팝업에도 반영됨)
 - 다음 달 일정을 미리 띄우기: `index.html`의 `SHOW_EARLY`에 `'보여 줄 달(YYYY-MM)': '시작일(YYYY-MM-DD)'`
 - 공지: `index.html`의 `notices`(제목·날짜)와 `notices.html`(본문 포함) 둘 다 수정
 - 정밀검사 추가: `index.html` equipmentItems + thumbs, `exam.html` exams + photoSets, `clinic.html` examMeta + 관련 클리닉 exams, `content.js`의 `exam-슬러그` 글, `sitemap.xml`
