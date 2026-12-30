@@ -17,7 +17,7 @@
 - `index.html` 첫 화면. Design Component 런타임(`support.js`, `<x-dc>` 템플릿, `renderVals()`의 데이터)
   - 데이터: `doctors`, `facilityPhotos`, `equipmentItems`(정밀검사 10종, 첫 번째 MRI), `notices`, `heroPhotos`, `thumbs`
   - 섹션마다 `div.band` 배경색으로 구분(흰/크림/하늘/민트)
-  - 맨 아래 `<!-- 알림 팝업 -->`: 팝업 4개(MRI 도입, 수면다원검사 4,700례·양압기 1,000례 이상, 전문의 3인, 진료일정). 모두 270×630, 같은 틀
+  - 맨 아래 `<!-- 알림 팝업 -->`: 팝업 5개(황재춘 원장 토요일 휴진 안내, MRI 도입, 수면다원검사 4,700례·양압기 1,000례 이상, 전문의 3인, 진료일정). 모두 270×630, 같은 틀
     - 진료일정 데이터: `HOLIDAYS`(법정공휴일 휴진, 대체공휴일은 진료), `HALF_DAYS`(지방선거일 = 오전 진료), `DOCTOR_OFF`(원장별 휴진일), `DOCTORS`(요일별 O/X 시간표)
     - 대통령·국회의원 선거일은 `HOLIDAYS`에 넣음(전일 휴진)
 - `content.js` 질환·검사 글: `window.SN_ARTICLES = {slug: {parent, title, summary, blocks}}` (한 줄 JSON — Python으로 읽고 써야 안전)
@@ -30,6 +30,7 @@
 ## 자주 하는 작업
 
 - 휴진일 추가: `index.html`의 `DOCTOR_OFF`에 `'YYYY-MM-DD': ['이름']`
+- 다음 달 일정을 미리 띄우기: `index.html`의 `SHOW_EARLY`에 `'보여 줄 달(YYYY-MM)': '시작일(YYYY-MM-DD)'`
 - 공지: `index.html`의 `notices`(제목·날짜)와 `notices.html`(본문 포함) 둘 다 수정
 - 정밀검사 추가: `index.html` equipmentItems + thumbs, `exam.html` exams + photoSets, `clinic.html` examMeta + 관련 클리닉 exams, `content.js`의 `exam-슬러그` 글, `sitemap.xml`
 - 수정 후 확인: 로컬 미리보기(아무 폴더에서 `python3 -m http.server`)나 실제 사이트에서 휴대폰 폭(375px)과 데스크톱(1280px) 둘 다 확인
@@ -37,7 +38,7 @@
 ## 원장 진료 시간 (현재)
 
 - 병원: 평일 09:00–18:00(화·목 19:00까지), 토 08:30–13:00, 점심 12:30–14:00, 일요일·법정공휴일 휴진
-- 황재춘: 수 오후 휴진, 화·목 야간 진료
+- 황재춘: 수 오후 휴진, 화·목 야간 진료, 토요일은 1·3·5주 진료(2·4주 휴진, 2027년 1월부터)
 - 여승현: 목 오전·화 오후 휴진, 토요일은 2·4주 진료
 - 은정익: 화 오전·목 오후 휴진, 토요일 매주 진료 (2026년 9월부터)
 - MRI: 2026년 12월 1일부터 뇌 MRI·MRA, 척추 MRI(경추·요추 통증, 디스크)
